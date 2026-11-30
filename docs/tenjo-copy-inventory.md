@@ -1,7 +1,94 @@
 # TENJO 文言の棚卸し（手順6）
 
+## 0. 【要記入】の印が残っている場所（2026-11-30 更新）
+
+分類 A の修正は終わった。オーナーが決めていない内容は、画面の文言の中に「【要記入: 項目名】」の印を入れてある。決まったら、この表の場所を書き換える。規約とプライバシーポリシーは、法務の確認を受けるための「たたき台」。
+
+項目ごとの数（合計 37 か所）:
+
+| 項目 | 数 |
+|---|---|
+| 回答の使い道 | 13 |
+| 公開する場所 | 7 |
+| 運営者の名称 | 4 |
+| 公開日 | 2 |
+| 安全管理措置の内容 | 1 |
+| AIの事業者での取り扱い（保存の期間、学習への利用の有無など） | 1 |
+| 使用するCookieの内容 | 1 |
+| 保存期間 | 1 |
+| 連絡先・削除の窓口 | 1 |
+| 権利の範囲 | 1 |
+| 責任の範囲 | 1 |
+| 管轄裁判所 | 1 |
+| 掲載しているテーマの情報の出典と、整理した人・団体 | 1 |
+| 回答を届ける先 | 1 |
+| AIの事業者での学習への利用の有無 | 1 |
+
+場所の一覧（行番号は 2026-11-30 時点。Biome の折り返しで、印が2行に分かれている場所がある。画面では1つの空白として表示される）:
+
+| ファイルと行 | 印 |
+|---|---|
+| `admin/src/app/login/page.tsx:24` | 【要記入: 運営者の名称】 |
+| `web/src/app/(main)/privacy/page.tsx:21` | 【要記入: 運営者の名称】 |
+| `web/src/app/(main)/privacy/page.tsx:25` | 【要記入: 公開日】 |
+| `web/src/app/(main)/privacy/page.tsx:53` | 【要記入: 回答の使い道】 |
+| `web/src/app/(main)/privacy/page.tsx:69` | 【要記入: 公開する場所】 |
+| `web/src/app/(main)/privacy/page.tsx:109` | 【要記入: 安全管理措置の内容】 |
+| `web/src/app/(main)/privacy/page.tsx:112` | 【要記入: AIの事業者での取り扱い（保存の期間、学習への利用の有無など）】 |
+| `web/src/app/(main)/privacy/page.tsx:120` | 【要記入: 使用するCookieの内容】 |
+| `web/src/app/(main)/privacy/page.tsx:128` | 【要記入: 保存期間】 |
+| `web/src/app/(main)/privacy/page.tsx:145` | 【要記入: 連絡先・削除の窓口】 |
+| `web/src/app/(main)/terms/page.tsx:26` | 【要記入: 公開日】 |
+| `web/src/app/(main)/terms/page.tsx:30` | 【要記入: 運営者の名称】 |
+| `web/src/app/(main)/terms/page.tsx:107` | 【要記入: 公開する場所】 |
+| `web/src/app/(main)/terms/page.tsx:119` | 【要記入: 回答の使い道】 |
+| `web/src/app/(main)/terms/page.tsx:131` | 【要記入: 権利の範囲】 |
+| `web/src/app/(main)/terms/page.tsx:160` | 【要記入: 責任の範囲】 |
+| `web/src/app/(main)/terms/page.tsx:175` | 【要記入: 管轄裁判所】 |
+| `web/src/components/layouts/footer/footer.tsx:130` | 【要記入: 運営者の名称】 |
+| `web/src/features/bills/client/components/bill-detail/bill-disclaimer.tsx:8` | 【要記入: 掲載しているテーマの情報の出典と、整理した人・団体】 |
+| `web/src/features/interview-config/client/components/interview-consent-modal.tsx:62` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/client/components/interview-consent-modal.tsx:65` | 【要記入: 公開する場所】 |
+| `web/src/features/interview-config/client/components/interview-landing-section.tsx:16` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:41` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:46` | 【要記入: 回答を届ける先】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:162` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:162` | 【要記入: 公開する場所】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:39` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:62` | 【要記入: AIの事業者での学習への利用の有無】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:67` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:76` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:81` | 【要記入: 公開する場所】 |
+| `web/src/features/interview-report/client/components/interview-public-consent-modal.tsx:48` | 【要記入: 公開する場所】 |
+| `web/src/features/interview-report/client/components/interview-public-consent-modal.tsx:57` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-report/client/components/make-private-modal.tsx:58` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-report/client/components/make-public-modal.tsx:39` | 【要記入: 公開する場所】 |
+| `web/src/features/interview-report/client/components/make-public-modal.tsx:46` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-report/server/components/report-complete-page.tsx:69` | 【要記入: 回答の使い道】 |
+
+### 印は入れていないが、まだ決まっていないこと
+
+- **問題報告の窓口**: 「問題を報告する」ボタン（`web/src/config/external-links.ts` の `REPORT`）は、まだ本家の Google フォームに飛ぶ。URL なので印を入れられない。送り先を決めるか、ボタンを外すかの判断が必要。
+- **AIの事業者**: 文言は「Anthropic社」にそろえた。実際のモデルは、まだ OpenAI・Google・Anthropic を使っている（Vercel AI Gateway 経由）。モデルを変える手順が終わるまで、文言と実際が食い違う。中継する Vercel 社の書き方も、法務の確認で決める。
+- **アクセス解析**: プライバシーポリシーは「アクセス解析のためのCookieは使用しない」にした。コードには Google アナリティクスの部品（`web/src/app/(main)/layout.tsx`）が残っている。環境変数 `NEXT_PUBLIC_GA_TRACKING_ID` を設定しなければ計測の ID は入らないが、部品を外すかどうかは別に判断する。
+
+### 手順6で行った修正（`tenjo/step-6`）
+
+- 規約・ポリシー: 利用規約とプライバシーポリシーをたたき台にした（オープンデータ、本家の根拠の条文、断定的な責任の表現を外した）。
+- インタビューの案内・同意・情報開示・公開と非公開の確認: 回答の使い道と公開する場所を印にした。オープンデータの告知と、分析の開示の文を削除した。
+- 完了画面・共有文・共有画像: 「みらい議会」を「TENJO AIインタビュー」に変えた（admin の議案の共有画像は、タブの幅が決まっているので「TENJO」）。共有文のハッシュタグは「#TENJO」。共有画像のロゴは、もとから TENJO のもの。
+- フッター・法案ページの免責: 本家のリンク4つと、免責の下の本家の FAQ へのボタンを削除した。著作権表示は「© 2026 【要記入: 運営者の名称】」（LICENSE と README は変えていない）。
+- 有識者登録: 完了画面から外し、web の登録の処理を削除した（admin の有識者一覧と DB はそのまま）。
+- オープンデータ: `/api/open-data`、`/developers`（データ利用規約・APIの説明）、`features/open-data` を削除した（DB はそのまま）。
+- 使われていない `web/src/lib/prompt/**` と `web/src/lib/social-links.ts` を削除した。
+- 分類 B（法案→テーマ）は、まだ触っていない（手順7）。
+
+---
+
+## 調査の記録（2026-11-27）
+
 - 調査日: 2026-11-27（ブランチ `tenjo/step-6`、`tenjo/main` の `3b38c41f` から分岐）
-- 目的: 公開前に、画面の文言とAIのプロンプトのうち、本家（チームみらい・みらい議会）の前提で書かれているものを洗い出す。**この文書は調査結果だけで、コードはまだ変更していない。**
+- 目的: 公開前に、画面の文言とAIのプロンプトのうち、本家（チームみらい・みらい議会）の前提で書かれているものを洗い出す。（調査の時点では、コードは変更していなかった。修正の結果は、上の「0.」を参照）
 - 調べ方: `web/src`、`admin/src`、`packages/shared/src` を、次の語で grep し、該当ファイルを読んで確認した。
   - `チームみらい|みらい議会|政党|Team Mirai|team-mir.ai|team_mirai`
   - `活用|政策検討|政策立案|党内|国会答弁|削除|保存|お問い合わせ|support@`

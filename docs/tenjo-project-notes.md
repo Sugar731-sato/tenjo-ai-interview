@@ -93,4 +93,4 @@ git merge upstream/develop
   - admin と MCP: 記事の誤り報告、動画、国会会期の管理（議案フォームの会期の欄も）、附帯決議、審議ステータス、賛否の速報画像、チームみらいの賛否を削除。
   - DB（マイグレーション、型、DB の関数）は変更していない。
 - フォークの土台は `tenjo/main`（`develop` は本家と同じ）。GitHub の既定のブランチは `tenjo/main`。
-- 手順6: 作業中（`tenjo/step-6`）。文言とプロンプトの棚卸しは `docs/tenjo-copy-inventory.md`。
+- 手順6: 分類 A（公開前に必ず直す文言）の修正まで完了（`tenjo/step-6`、未 push）。未定の内容は「【要記入: 項目名】」の印にした。印の一覧は `docs/tenjo-copy-inventory.md` の先頭。オープンデータの API と /developers、有識者登録の画面、使われていないプロンプトも削除した。分類 B（法案→テーマ）は手順7で行う。
