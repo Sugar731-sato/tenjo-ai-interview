@@ -13,6 +13,7 @@ import {
   type BillUpdateInput,
   billUpdateSchema,
 } from "../../shared/types";
+import { toBillEditPayload } from "../../shared/utils/bill-form-values";
 import { useBillForm } from "../hooks/use-bill-form";
 import { BillFormFields } from "./bill-form-fields";
 
@@ -55,7 +56,7 @@ export function BillEditForm({
 
   const onSubmit = (data: BillUpdateInput) => {
     handleSubmit(
-      () => updateBill(bill.id, data),
+      () => updateBill(bill.id, toBillEditPayload(data)),
       "更新中にエラーが発生しました"
     );
   };

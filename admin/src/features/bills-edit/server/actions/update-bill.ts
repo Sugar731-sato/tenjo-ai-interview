@@ -2,13 +2,13 @@
 
 import { requireAdmin } from "@/features/auth/server/lib/auth-server";
 import { getErrorMessage } from "@/lib/utils/get-error-message";
-import { type BillUpdateInput, billUpdateSchema } from "../../shared/types";
+import { type BillEditInput, billEditSchema } from "../../shared/types";
 import { updateBillWithSideEffects } from "../services/update-bill-with-side-effects";
 
-export async function updateBill(id: string, input: BillUpdateInput) {
+export async function updateBill(id: string, input: BillEditInput) {
   try {
     await requireAdmin();
-    const validatedData = billUpdateSchema.parse(input);
+    const validatedData = billEditSchema.parse(input);
     await updateBillWithSideEffects(id, validatedData);
   } catch (error) {
     console.error("Update bill error:", error);

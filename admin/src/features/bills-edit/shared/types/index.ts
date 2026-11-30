@@ -67,6 +67,19 @@ const billBaseSchema = z.object({
 export const billUpdateSchema = billBaseSchema;
 export type BillUpdateInput = z.infer<typeof billUpdateSchema>;
 
+// 管理画面の編集フォームから送る内容。法案向けの隠している欄は送らない
+// （DB の今の値を変えないため。一覧は shared/utils/bill-form-values.ts）。
+// MCP の update_bill は billUpdateSchema をそのまま使う。
+export const billEditSchema = billUpdateSchema.omit({
+  status: true,
+  originating_house: true,
+  proposal_type: true,
+  status_note: true,
+  shugiin_url: true,
+  use_knowledge_source_in_chat: true,
+});
+export type BillEditInput = z.infer<typeof billEditSchema>;
+
 // 新規作成用スキーマ
 export const billCreateSchema = billBaseSchema;
 export type BillCreateInput = z.infer<typeof billCreateSchema>;

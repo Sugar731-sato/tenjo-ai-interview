@@ -9,6 +9,7 @@ import { Form } from "@/components/ui/form";
 
 import { createBill } from "../../server/actions/create-bill";
 import { type BillCreateInput, billCreateSchema } from "../../shared/types";
+import { buildBillCreateDefaultValues } from "../../shared/utils/bill-form-values";
 import { useBillForm } from "../hooks/use-bill-form";
 import { BillFormFields } from "./bill-form-fields";
 
@@ -17,26 +18,9 @@ export function BillCreateForm() {
 
   const form = useForm<BillCreateInput>({
     resolver: zodResolver(billCreateSchema),
-    defaultValues: {
-      name: "",
-      status: "preparing",
-      originating_house: "HR",
-      proposal_type: null,
-      status_note: null,
-      submitted_date: new Date().toLocaleDateString("sv-SE", {
-        timeZone: "Asia/Tokyo",
-      }),
-      thumbnail_url: null,
-      share_thumbnail_url: null,
-      shugiin_url: null,
-      slug: null,
-      is_featured: false,
-      is_review_completed: false,
-      article_kind: "standard",
-      diet_session_id: null,
-      knowledge_source: "",
-      use_knowledge_source_in_chat: false,
-    },
+    defaultValues: buildBillCreateDefaultValues(
+      new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" })
+    ),
   });
 
   const onSubmit = (data: BillCreateInput) => {
