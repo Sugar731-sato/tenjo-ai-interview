@@ -1,14 +1,6 @@
 import "server-only";
 
-import {
-  AlignLeft,
-  Check,
-  Clock,
-  type LucideIcon,
-  MessageSquare,
-  Search,
-  X,
-} from "lucide-react";
+import { Check, type LucideIcon, Search } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
@@ -16,13 +8,6 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { routes } from "@/lib/routes";
 import { BillSearchCard } from "../../client/components/bill-list/bill-search-card";
 import { BillsSortSelect } from "../../client/components/bill-list/bills-sort-select";
-import type { BillStatusGroup } from "../../shared/utils/bill-status-group";
-import {
-  BILL_STATUS_GROUP_LABELS,
-  BILL_STATUS_GROUPS,
-  countByStatusGroup,
-  filterByStatusGroup,
-} from "../../shared/utils/bill-status-group";
 import { filterBills } from "../../shared/utils/filter-bills";
 import {
   type BillsListParams,
@@ -62,15 +47,11 @@ export async function BillsListPage({
         bill.tags.some((tag) => tag.id === params.tagId)
       )
     : withoutTag;
-  const statusCounts = countByStatusGroup(scoped);
-  const bills = sortBills(
-    filterByStatusGroup(scoped, params.status),
-    params.sort
-  );
+  const bills = sortBills(scoped, params.sort);
 
   // タグの件数は、タグ以外の絞り込みを適用した母集合から数える。タグ自身を
   // 母集合に含めると、選択中のタグ以外がすべて0件になる。
-  const forTagCounts = filterByStatusGroup(withoutTag, params.status);
+  const forTagCounts = withoutTag;
   const tags = countTagChipItems(featuredTags, forTagCounts, params.tagId);
   const tagChips = [
     { id: "all", label: "すべて", tagId: null, count: forTagCounts.length },
@@ -128,19 +109,6 @@ export async function BillsListPage({
             <input key={name} type="hidden" name={name} value={value} />
           ))}
         </form>
-
-        <FilterGroup label="ステータス">
-          {BILL_STATUS_GROUPS.map((group) => (
-            <Chip
-              key={group}
-              href={href({ status: group })}
-              active={params.status === group}
-              icon={STATUS_GROUP_ICONS[group]}
-              label={BILL_STATUS_GROUP_LABELS[group]}
-              count={statusCounts[group]}
-            />
-          ))}
-        </FilterGroup>
 
         <section className="mb-4">
           <h2 className="mb-2 text-[13px] font-bold text-mirai-text-secondary">
@@ -250,32 +218,6 @@ export async function BillsListPage({
     </>
   );
 }
-
-function FilterGroup({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mb-4">
-      <h2 className="mb-2 text-[13px] font-bold text-mirai-text-secondary">
-        {label}
-      </h2>
-      <div className="flex flex-wrap items-center gap-1.5">{children}</div>
-    </section>
-  );
-}
-
-/** ステータスごとの目印。ラベルだけの列より状態が見分けやすくなる。 */
-const STATUS_GROUP_ICONS: Record<BillStatusGroup, LucideIcon> = {
-  all: AlignLeft,
-  deliberating: MessageSquare,
-  waiting: Clock,
-  enacted: Check,
-  rejected: X,
-};
 
 /**
  * 絞り込みのチップ。

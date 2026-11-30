@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import type { BillStatusEnum } from "../types";
 import { isBillSortKey, sortBills } from "./sort-bills";
 
 function bill(
@@ -7,7 +6,6 @@ function bill(
   overrides: {
     submitted_date?: string | null;
     updated_at?: string;
-    status?: BillStatusEnum;
     publicReportCount?: number;
   } = {}
 ) {
@@ -15,7 +13,6 @@ function bill(
     id,
     submitted_date: "2026-03-01",
     updated_at: "2026-03-01T00:00:00Z",
-    status: "introduced" as BillStatusEnum,
     ...overrides,
   };
 }
@@ -25,7 +22,7 @@ const ids = (bills: { id: string }[]) => bills.map((b) => b.id);
 describe("isBillSortKey", () => {
   it("既知のキーだけ通す", () => {
     expect(isBillSortKey("new")).toBe(true);
-    expect(isBillSortKey("status")).toBe(true);
+    expect(isBillSortKey("status")).toBe(false);
     expect(isBillSortKey("voices")).toBe(true);
   });
 
@@ -105,19 +102,6 @@ describe("sortBills", () => {
     );
 
     expect(ids(result)).toEqual(["fresh", "stale"]);
-  });
-
-  it("status は BILL_STATUS_ORDER に従う", () => {
-    const result = sortBills(
-      [
-        bill("preparing", { status: "preparing" }),
-        bill("enacted", { status: "enacted" }),
-        bill("deliberating", { status: "in_originating_house" }),
-      ],
-      "status"
-    );
-
-    expect(ids(result)).toEqual(["enacted", "deliberating", "preparing"]);
   });
 
   it("同点は元の順序を保つ", () => {
