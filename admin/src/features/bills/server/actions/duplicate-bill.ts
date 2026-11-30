@@ -54,7 +54,7 @@ async function _fetchOriginalBill(billId: string) {
     console.error("Error fetching original bill:", error);
     return {
       success: false as const,
-      error: "元の議案が見つかりません",
+      error: "元のテーマが見つかりません",
     };
   }
 }
@@ -72,7 +72,7 @@ async function _createDuplicateBill(originalBill: Bill) {
     console.error("Error creating new bill:", error);
     return {
       success: false as const,
-      error: "新しい議案の作成に失敗しました",
+      error: "新しいテーマの作成に失敗しました",
     };
   }
 }

@@ -46,7 +46,7 @@ export function BillCreateForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>議案新規作成</CardTitle>
+        <CardTitle>テーマの新規作成</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>

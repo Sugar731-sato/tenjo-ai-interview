@@ -18,7 +18,7 @@ export default async function BillContentsEditPage({
   ]);
 
   if (!billResult) {
-    throw new Error("議案が見つかりません");
+    throw new Error("テーマが見つかりません");
   }
 
   const bill = billResult;
@@ -26,7 +26,7 @@ export default async function BillContentsEditPage({
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        議案コンテンツ編集
+        テーマのコンテンツ編集
       </h1>
       <BillContentsEditForm bill={bill} billContents={billContents} />
     </div>

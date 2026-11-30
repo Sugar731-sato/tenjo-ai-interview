@@ -88,12 +88,12 @@ export function BillFormFields({
         name="name"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>議案名 *</FormLabel>
+            <FormLabel>テーマ名 *</FormLabel>
             <FormControl>
               <Input {...field} />
             </FormControl>
             <FormDescription>
-              議案の正式名称を入力してください（最大200文字）
+              テーマの名前を入力してください（最大200文字）
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -231,11 +231,11 @@ export function BillFormFields({
         name="submitted_date"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>法案提出日 *</FormLabel>
+            <FormLabel>日付 *</FormLabel>
             <FormControl>
               <Input type="date" {...field} />
             </FormControl>
-            <FormDescription>法案の提出日を設定してください</FormDescription>
+            <FormDescription>日付を設定してください</FormDescription>
             <FormMessage />
           </FormItem>
         )}
@@ -255,7 +255,7 @@ export function BillFormFields({
               />
             </FormControl>
             <FormDescription>
-              議案のサムネイル画像を設定してください（任意）
+              テーマのサムネイル画像を設定してください（任意）
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -345,7 +345,7 @@ export function BillFormFields({
               />
             </FormControl>
             <div className="space-y-1 leading-none">
-              <FormLabel>注目の議案</FormLabel>
+              <FormLabel>注目のテーマ</FormLabel>
               <FormDescription>
                 トップページなどで優先的に表示されます
               </FormDescription>
@@ -413,7 +413,7 @@ export function BillFormFields({
               <Textarea
                 {...field}
                 value={field.value ?? ""}
-                placeholder="議案の補足情報やチームみらいの仮説などを入力"
+                placeholder="テーマの補足情報などを入力"
                 className="min-h-[200px] resize-y"
               />
             </FormControl>

@@ -89,7 +89,7 @@ export function ShareImageGenerator({
       onGenerated(result.url);
       setNotice({
         kind: "success",
-        text: "シェア画像に設定しました。保存ボタンを押すと議案に反映されます。",
+        text: "シェア画像に設定しました。保存ボタンを押すとテーマに反映されます。",
       });
     } catch {
       setNotice({ kind: "error", text: "シェア画像の生成に失敗しました" });

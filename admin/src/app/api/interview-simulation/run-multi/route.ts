@@ -42,7 +42,7 @@ async function buildPipelineParams(params: MultiSimulationRunRequest) {
   if (!billData.bill) {
     return {
       ok: false as const,
-      error: "対象の法案が見つかりません",
+      error: "対象のテーマが見つかりません",
       status: 404,
     };
   }

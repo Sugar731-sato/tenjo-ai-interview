@@ -17,7 +17,7 @@ export async function deleteBill(id: string) {
   } catch (error) {
     console.error("Delete bill error:", error);
     throw new Error(
-      getErrorMessage(error, "議案の削除中にエラーが発生しました")
+      getErrorMessage(error, "テーマの削除中にエラーが発生しました")
     );
   }
 }
