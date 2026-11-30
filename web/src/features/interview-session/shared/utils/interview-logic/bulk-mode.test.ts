@@ -86,9 +86,9 @@ describe("buildBulkModeSystemPrompt", () => {
       bill: null,
     });
 
-    expect(result).toContain("- 法案名: \n");
-    expect(result).toContain("- 法案タイトル: \n");
-    expect(result).toContain("- 法案要約: \n");
+    expect(result).toContain("- テーマ名: \n");
+    expect(result).toContain("- テーマのタイトル: \n");
+    expect(result).toContain("- テーマの要約: \n");
   });
 
   it("テーマがプロンプトに含まれる", () => {
@@ -98,13 +98,13 @@ describe("buildBulkModeSystemPrompt", () => {
     expect(result).toContain("- 教育");
   });
 
-  it("テーマ未設定の場合「（テーマ未設定）」が含まれる", () => {
+  it("論点未設定の場合「（論点未設定）」が含まれる", () => {
     const result = buildBulkModeSystemPrompt({
       ...baseParams,
       interviewConfig: null,
     });
 
-    expect(result).toContain("（テーマ未設定）");
+    expect(result).toContain("（論点未設定）");
   });
 
   it("知識ソースがプロンプトに含まれる", () => {
@@ -169,10 +169,10 @@ describe("buildBulkModeSystemPrompt", () => {
     expect(result).toContain("（賛成か、反対か）");
   });
 
-  it("法案内容の誤認検知と補足ガイダンスが含まれる", () => {
+  it("テーマの内容の誤認検知と補足ガイダンスが含まれる", () => {
     const result = buildBulkModeSystemPrompt(baseParams);
 
-    expect(result).toContain("法案内容の誤認検知と補足");
+    expect(result).toContain("テーマの内容の誤認検知と補足");
     expect(result).toContain("誤認の兆候例");
     expect(result).toContain("補足の仕方");
     expect(result).toContain("補足しない場合");

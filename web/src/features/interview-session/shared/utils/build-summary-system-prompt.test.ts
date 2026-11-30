@@ -73,19 +73,19 @@ describe("buildSummarySystemPrompt", () => {
       messages: [{ role: "user", content: "テスト" }],
     });
 
-    expect(result).toContain("- 法案名: \n");
-    expect(result).toContain("- 法案タイトル: \n");
-    expect(result).toContain("- 法案要約: \n");
+    expect(result).toContain("- テーマ名: \n");
+    expect(result).toContain("- テーマのタイトル: \n");
+    expect(result).toContain("- テーマの要約: \n");
   });
 
-  it("テーマ未設定の場合「（テーマ未設定）」が含まれる", () => {
+  it("論点未設定の場合「（論点未設定）」が含まれる", () => {
     const result = buildSummarySystemPrompt({
       bill: makeBill(),
       interviewConfig: null,
       messages: [{ role: "user", content: "テスト" }],
     });
 
-    expect(result).toContain("（テーマ未設定）");
+    expect(result).toContain("（論点未設定）");
   });
 
   it("テーマが複数ある場合、全テーマが「- テーマ名」形式で含まれる", () => {

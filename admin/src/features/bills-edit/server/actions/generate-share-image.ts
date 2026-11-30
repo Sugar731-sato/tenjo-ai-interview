@@ -18,7 +18,7 @@ import {
 } from "../utils/render-share-image";
 
 const generateShareImageSchema = z.object({
-  billId: z.string().uuid({ message: "議案IDが不正です" }),
+  billId: z.string().uuid({ message: "テーマIDが不正です" }),
   title: z.string({ message: "タイトルが不正です" }),
   photoUrl: z.string({ message: "背景写真の URL が不正です" }),
 });
@@ -35,7 +35,7 @@ export async function generateShareImage(
     const { billId, title, photoUrl } = parsed.data;
 
     if (!(await findBillIdById(billId))) {
-      return { error: "議案が見つかりません" };
+      return { error: "テーマが見つかりません" };
     }
     const input = parseShareImageInput({
       title,

@@ -40,7 +40,7 @@ describe("DEFAULT_QUESTIONS_TEMPLATE", () => {
   it("Q6 は運用ハードルを問う質問で、5往復まで許容する独自ルールを持つ", () => {
     const q6 = DEFAULT_QUESTIONS_TEMPLATE[5];
     expect(q6.kind).toBe("fixed");
-    expect(q6.question).toContain("法案");
+    expect(q6.question).toContain("テーマ");
     expect(q6.question).toContain("ハードル");
     expect(q6.question).toContain("個人・事業者・組織");
     expect(q6.follow_up_guide).toContain("最大5往復");
@@ -60,7 +60,7 @@ describe("buildQuestionsFromTemplate", () => {
     expect(result).toHaveLength(7);
 
     // Q1: 固定質問 + サンプル選択肢 + 「その他（自由記述）」
-    expect(result[0].question).toContain("テーマを選んでください");
+    expect(result[0].question).toContain("論点を選んでください");
     expect(result[0].quick_replies?.at(-1)).toBe(OTHER_FREE_TEXT_OPTION);
 
     // Q2: 固定質問 + サンプル選択肢 + 「その他（自由記述）」
@@ -156,10 +156,10 @@ describe("buildQuestionsFromTemplate", () => {
     });
     // 固定質問文
     expect(result[0].question).toBe(
-      "今回の法改正のうち、あなたが特に関係がある、または意見を伝えたいテーマを選んでください。"
+      "今回のテーマのうち、あなたが特に関係がある、または意見を伝えたい論点を選んでください。"
     );
     expect(result[1].question).toBe(
-      "この法案について、あなたはどんな立場・関わり方に近いですか？"
+      "このテーマについて、あなたはどんな立場・関わり方に近いですか？"
     );
     // 固定フォローアップ指針の特徴文言
     expect(result[0].follow_up_guide).toContain("Q2に進む");

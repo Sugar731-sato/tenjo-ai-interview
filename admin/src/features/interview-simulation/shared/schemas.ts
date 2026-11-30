@@ -37,10 +37,10 @@ export const personaSchema = z.object({
     ),
   stance: z
     .enum(["for", "against", "neutral"])
-    .describe("法案へのスタンス。元レポートと一致させる"),
+    .describe("テーマへのスタンス。元レポートと一致させる"),
   knowledge_level: z
     .enum(["beginner", "intermediate", "expert"])
-    .describe("法案に関する事前知識レベル。会話の語彙から推定"),
+    .describe("テーマに関する事前知識レベル。会話の語彙から推定"),
   speaking_style: z
     .string()
     .describe(
@@ -54,7 +54,7 @@ export const personaSchema = z.object({
   key_concerns: z
     .array(z.string())
     .min(1)
-    .describe("このペルソナが法案について特に気にしている論点。3〜5 件目安"),
+    .describe("このペルソナがテーマについて特に気にしている論点。3〜5 件目安"),
   typical_response_length: z
     .enum(["short", "medium", "long"])
     .describe(
@@ -69,7 +69,7 @@ export const personaSchema = z.object({
     .array(z.string())
     .min(1)
     .describe(
-      "このペルソナが今回の法案に関して政治家へ最終的に伝えたい核心メッセージを 3〜5 件目安の箇条書きで（1 項目ずつ簡潔に 1 文）。" +
+      "このペルソナがこのテーマに関して最終的に伝えたい核心メッセージを 3〜5 件目安の箇条書きで（1 項目ずつ簡潔に 1 文）。" +
         "後段の満足度評価が「項目ごとに引き出せたか」を判定するため、項目は意味的に独立させる。" +
         "抽象論ではなく、スタンスの根拠＋具体的な懸念/要望を含むこと。"
     ),
@@ -147,7 +147,7 @@ export const overallEvaluationSchema = z
     improvement_suggestions: z
       .array(z.string())
       .describe(
-        "インタビュー設定（質問 / テーマ / 深掘り方針）への具体的な改善提案（3〜5 件目安。改善余地がなければ空配列）"
+        "インタビュー設定（質問 / 論点 / 深掘り方針）への具体的な改善提案（3〜5 件目安。改善余地がなければ空配列）"
       ),
   })
   .strict();
@@ -176,12 +176,12 @@ export const diverseRolesPlanSchema = z.object({
         stance: z
           .enum(["for", "against", "neutral"])
           .describe(
-            "この当事者像が法案に対して取りそうな自然なスタンス。役割と矛盾しない範囲で"
+            "この当事者像がテーマに対して取りそうな自然なスタンス。役割と矛盾しない範囲で"
           ),
         rationale: z
           .string()
           .describe(
-            "なぜこの当事者をインタビュー対象に選んだか、法案との接点を 1〜2 文で"
+            "なぜこの当事者をインタビュー対象に選んだか、テーマとの接点を 1〜2 文で"
           ),
       })
     )
@@ -206,7 +206,7 @@ export const simGeneratedReportSchema = z
     stance: z
       .enum(["for", "against", "neutral"])
       .nullable()
-      .describe("法案へのスタンス"),
+      .describe("テーマへのスタンス"),
     role: z
       .enum([
         "subject_expert",

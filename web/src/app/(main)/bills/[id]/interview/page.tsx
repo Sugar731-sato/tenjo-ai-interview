@@ -23,12 +23,12 @@ export async function generateMetadata({
 
   if (!bill) {
     return {
-      title: "議案が見つかりません",
+      title: "テーマが見つかりません",
     };
   }
 
   const billName = bill.bill_content?.title ?? bill.name;
-  const description = `法案についてのAIインタビュー - ${billName}`;
+  const description = `テーマについてのAIインタビュー - ${billName}`;
   const defaultOgpUrl = new URL("/ogp.jpg", env.webUrl).toString();
   const shareImageUrl =
     bill.share_thumbnail_url || bill.thumbnail_url || defaultOgpUrl;

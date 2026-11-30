@@ -21,7 +21,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center">
             <p className="text-xs text-muted-foreground">
-              © 2026 【要記入: 運営者の名称】
+              © 2026 TENJO KANAZAWA
             </p>
           </div>
         </CardContent>

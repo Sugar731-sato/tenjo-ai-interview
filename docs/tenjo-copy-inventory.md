@@ -1,76 +1,84 @@
 # TENJO 文言の棚卸し（手順6）
 
-## 0. 【要記入】の印が残っている場所（2026-11-30 更新）
+## 0. 【要記入】【要確認】の印が残っている場所（2026-11-30 更新）
 
-分類 A の修正は終わった。オーナーが決めていない内容は、画面の文言の中に「【要記入: 項目名】」の印を入れてある。決まったら、この表の場所を書き換える。規約とプライバシーポリシーは、法務の確認を受けるための「たたき台」。
+分類 A の修正は終わった。オーナーが決めていない内容は、画面の文言の中に印を入れてある。決まったら、この表の場所を書き換える。規約とプライバシーポリシーは、法務の確認を受けるための「たたき台」。
 
-項目ごとの数（合計 37 か所）:
+- 「【要記入: 項目名】」: 未定の内容。
+- 「【要確認:回答の公開機能の扱いが未決定】」: 回答の公開機能を使うかどうかが決まっていない（`docs/tenjo-decisions.md` を参照）。回答の公開に関わる説明文に付けた。
 
-| 項目 | 数 |
+### 決まって、文言に入れた内容（2026-11-30）
+
+| 項目 | 内容 |
 |---|---|
-| 回答の使い道 | 13 |
-| 公開する場所 | 7 |
-| 運営者の名称 | 4 |
-| 公開日 | 2 |
-| 安全管理措置の内容 | 1 |
-| AIの事業者での取り扱い（保存の期間、学習への利用の有無など） | 1 |
-| 使用するCookieの内容 | 1 |
-| 保存期間 | 1 |
-| 連絡先・削除の窓口 | 1 |
-| 権利の範囲 | 1 |
-| 責任の範囲 | 1 |
-| 管轄裁判所 | 1 |
-| 掲載しているテーマの情報の出典と、整理した人・団体 | 1 |
-| 回答を届ける先 | 1 |
-| AIの事業者での学習への利用の有無 | 1 |
+| 運営者の名称 | TENJO KANAZAWA（規約・ポリシーの運営者、著作権表示「© 2026 TENJO KANAZAWA」） |
+| 連絡先・削除の窓口 | tenjo@cll.or.jp（プライバシーポリシーの問い合わせ窓口） |
+| 回答の使い道 | 地域の調査・研究 |
+| 保存期間 | 調査が終わるまで |
+| 問題報告の窓口 | 「問題を報告する」ボタンを、`mailto:tenjo@cll.or.jp` のリンクとして再追加した（レポートの画面2か所、法案ページの共有ボタンの下） |
 
-場所の一覧（行番号は 2026-11-30 時点。Biome の折り返しで、印が2行に分かれている場所がある。画面では1つの空白として表示される）:
+### 印の数（合計 22 か所: 要記入 10、要確認 12）
+
+| 印 | 項目 | 数 |
+|---|---|---|
+| 【要確認】 | 回答の公開機能の扱いが未決定 | 12 |
+| 【要記入】 | 公開日 | 2 |
+| 【要記入】 | 安全管理措置の内容 | 1 |
+| 【要記入】 | AIの事業者での取り扱い（保存の期間、学習への利用の有無など） | 1 |
+| 【要記入】 | 使用するCookieの内容 | 1 |
+| 【要記入】 | 権利の範囲 | 1 |
+| 【要記入】 | 責任の範囲 | 1 |
+| 【要記入】 | 管轄裁判所 | 1 |
+| 【要記入】 | 掲載しているテーマの情報の出典と、整理した人・団体 | 1 |
+| 【要記入】 | AIの事業者での学習への利用の有無 | 1 |
+
+### 印の場所（行番号は 2026-11-30 時点。Biome の折り返しで、印が2行に分かれている場所がある。画面では1つの空白として表示される）
 
 | ファイルと行 | 印 |
 |---|---|
-| `admin/src/app/login/page.tsx:24` | 【要記入: 運営者の名称】 |
-| `web/src/app/(main)/privacy/page.tsx:21` | 【要記入: 運営者の名称】 |
 | `web/src/app/(main)/privacy/page.tsx:25` | 【要記入: 公開日】 |
-| `web/src/app/(main)/privacy/page.tsx:53` | 【要記入: 回答の使い道】 |
-| `web/src/app/(main)/privacy/page.tsx:69` | 【要記入: 公開する場所】 |
-| `web/src/app/(main)/privacy/page.tsx:109` | 【要記入: 安全管理措置の内容】 |
-| `web/src/app/(main)/privacy/page.tsx:112` | 【要記入: AIの事業者での取り扱い（保存の期間、学習への利用の有無など）】 |
-| `web/src/app/(main)/privacy/page.tsx:120` | 【要記入: 使用するCookieの内容】 |
-| `web/src/app/(main)/privacy/page.tsx:128` | 【要記入: 保存期間】 |
-| `web/src/app/(main)/privacy/page.tsx:145` | 【要記入: 連絡先・削除の窓口】 |
+| `web/src/app/(main)/privacy/page.tsx:69` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/app/(main)/privacy/page.tsx:95` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/app/(main)/privacy/page.tsx:108` | 【要記入: 安全管理措置の内容】 |
+| `web/src/app/(main)/privacy/page.tsx:111` | 【要記入: AIの事業者での取り扱い（保存の期間、学習への利用の有無など）】 |
+| `web/src/app/(main)/privacy/page.tsx:119` | 【要記入: 使用するCookieの内容】 |
+| `web/src/app/(main)/privacy/page.tsx:127` | 【要確認:回答の公開機能の扱いが未決定】 |
 | `web/src/app/(main)/terms/page.tsx:26` | 【要記入: 公開日】 |
-| `web/src/app/(main)/terms/page.tsx:30` | 【要記入: 運営者の名称】 |
-| `web/src/app/(main)/terms/page.tsx:107` | 【要記入: 公開する場所】 |
-| `web/src/app/(main)/terms/page.tsx:119` | 【要記入: 回答の使い道】 |
-| `web/src/app/(main)/terms/page.tsx:131` | 【要記入: 権利の範囲】 |
-| `web/src/app/(main)/terms/page.tsx:160` | 【要記入: 責任の範囲】 |
-| `web/src/app/(main)/terms/page.tsx:175` | 【要記入: 管轄裁判所】 |
-| `web/src/components/layouts/footer/footer.tsx:130` | 【要記入: 運営者の名称】 |
+| `web/src/app/(main)/terms/page.tsx:107` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/app/(main)/terms/page.tsx:129` | 【要記入: 権利の範囲】 |
+| `web/src/app/(main)/terms/page.tsx:130` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/app/(main)/terms/page.tsx:158` | 【要記入: 責任の範囲】 |
+| `web/src/app/(main)/terms/page.tsx:173` | 【要記入: 管轄裁判所】 |
 | `web/src/features/bills/client/components/bill-detail/bill-disclaimer.tsx:8` | 【要記入: 掲載しているテーマの情報の出典と、整理した人・団体】 |
-| `web/src/features/interview-config/client/components/interview-consent-modal.tsx:62` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/client/components/interview-consent-modal.tsx:65` | 【要記入: 公開する場所】 |
-| `web/src/features/interview-config/client/components/interview-landing-section.tsx:16` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/client/components/interview-lp-page.tsx:41` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/client/components/interview-lp-page.tsx:46` | 【要記入: 回答を届ける先】 |
-| `web/src/features/interview-config/client/components/interview-lp-page.tsx:162` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/client/components/interview-lp-page.tsx:162` | 【要記入: 公開する場所】 |
-| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:39` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:62` | 【要記入: AIの事業者での学習への利用の有無】 |
-| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:67` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:76` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:81` | 【要記入: 公開する場所】 |
-| `web/src/features/interview-report/client/components/interview-public-consent-modal.tsx:48` | 【要記入: 公開する場所】 |
-| `web/src/features/interview-report/client/components/interview-public-consent-modal.tsx:57` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-report/client/components/make-private-modal.tsx:58` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-report/client/components/make-public-modal.tsx:39` | 【要記入: 公開する場所】 |
-| `web/src/features/interview-report/client/components/make-public-modal.tsx:46` | 【要記入: 回答の使い道】 |
-| `web/src/features/interview-report/server/components/report-complete-page.tsx:69` | 【要記入: 回答の使い道】 |
+| `web/src/features/interview-config/client/components/interview-consent-modal.tsx:65` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:46` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:161` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:61` | 【要記入: AIの事業者での学習への利用の有無】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:72` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:81` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-report/client/components/interview-public-consent-modal.tsx:48` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-report/client/components/make-public-modal.tsx:39` | 【要確認:回答の公開機能の扱いが未決定】 |
 
 ### 印は入れていないが、まだ決まっていないこと
 
-- [ ] **問題報告の窓口**: 「問題を報告する」ボタンは、本家の Google フォームに飛ぶため外した（レポートの画面、法案ページの共有ボタンの下）。連絡先が決まったら、TENJOの窓口で再追加する。
 - **AIの事業者**: 文言は「Anthropic社」にそろえた。実際のモデルは、まだ OpenAI・Google・Anthropic を使っている（Vercel AI Gateway 経由）。モデルを変える手順が終わるまで、文言と実際が食い違う。中継する Vercel 社の書き方も、法務の確認で決める。
 - **アクセス解析**: 「アクセス解析なし」に合わせて、Google アナリティクスの部品、GA へ送るイベント、環境変数 `NEXT_PUBLIC_GA_TRACKING_ID` の読み込み、`@next/third-parties` を削除した。
+
+### 手順7で行った修正（`tenjo/step-7`、2026-11-30）
+
+- 呼び方: 法案を「テーマ」、今のテーマ（論点の意味）を「論点」と呼ぶ（案A）。画面の文言（web・admin）と、AIに渡る文（インタビュー・レポート・評価・設定作成・シミュレーションのプロンプト、標準の質問）を書き換えた。DB、変数名（`bill`、`billId`、`themes` など）、コメント、MCP のツールの説明は変えていない。
+- 「国会」の言及は、削除するか言い換えた（国会議案情報へのリンク、「国会に提出された注目法案」、「国会で検討されている」、「シェアして国会の議論をオープンに」、核心メッセージの「政治家へ」）。
+- 標準の質問: Q1（「今回のテーマのうち…論点を選んでください」）、Q4（「今回のテーマで挙がっている取り組みについて…」）、Q6（「このテーマの取り組みを実際に進めるうえで…」）など。
+- 設定を作るプロンプト: 「条文」の例を外し、分析機能の説明の文（「後段の分析で…ラベルとして使われます」）を削除した。
+- 手順7のあと、画面と AI に渡る文に残っている「法案」「議案」「国会」は、手順7bで扱うものだけ（審議ステータス、提出日、議案フォームの法案向けの欄、管理画面の一覧の国会会期・提出日の列、Slug の入力例）。
+
+### 手順7では変わらないもの（TODO）
+
+- [ ] seed のサンプルを、金沢向けのテーマに差し替える（`packages/seed` に「法案」「議案」「国会」が約220か所）。
+- [ ] 既存のインタビュー設定の「法案」の言葉は、管理画面で手で直す（DB に保存された質問、プロンプトの上書き、論点）。手順7で変わるのは、新しく作るときの標準の文だけ。
+- [ ] 開発用の画面（`web/src/app/dev`）のサンプル文に「法案」が12か所残っている（開発用の画面は「あとで判断」）。
+- [ ] 分析用のパッケージ（`packages/topic-analysis-core`）のプロンプトに「法案」などが約54か所残っている（分析機能は使っていない。「あとで判断」）。
+- [ ] MCP のツールの説明に「議案」などが約34か所残っている（MCP 全体は「あとで判断」）。
 
 ### 手順6で行った修正（`tenjo/step-6`）
 
@@ -212,7 +220,7 @@ A の文言を直すには、次の内容を決める必要がある。決まっ
 
 ---
 
-## 3. 分類B: 「法案」→「テーマ」への書き換え（手順7で行う）
+## 3. 分類B: 「法案」→「テーマ」への書き換え（手順7で実施済み。審議ステータスなどは手順7b）
 
 画面の「法案」「議案」「国会」は数が多いため、ファイルごとにまとめる。手順7で1か所ずつ書き換える。
 

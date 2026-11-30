@@ -16,10 +16,10 @@ describe("buildConfigGenerationPrompt", () => {
       expect(result).toContain("市民インタビューの設計を支援する専門家です");
     });
 
-    it("法案情報セクションを含む", () => {
+    it("テーマ情報セクションを含む", () => {
       const result = buildConfigGenerationPrompt(baseParams);
-      expect(result).toContain("## 法案情報");
-      expect(result).toContain("法案名: テスト法案");
+      expect(result).toContain("## テーマ情報");
+      expect(result).toContain("テーマ名: テスト法案");
       expect(result).toContain("タイトル: テストタイトル");
       expect(result).toContain("要約: テスト要約");
       expect(result).toContain("テスト内容の詳細");
@@ -36,7 +36,7 @@ describe("buildConfigGenerationPrompt", () => {
       const result = buildConfigGenerationPrompt(params);
       expect(result).toContain("topics");
       expect(result).toContain("stance");
-      expect(result).toContain("テーマを選んでください");
+      expect(result).toContain("論点を選んでください");
       expect(result).toContain("立場・関わり方");
     });
 
@@ -64,14 +64,14 @@ describe("buildConfigGenerationPrompt", () => {
   });
 
   describe("theme_proposalステージ", () => {
-    it("テーマ提案のガイドラインを含む", () => {
+    it("論点提案のガイドラインを含む", () => {
       const result = buildConfigGenerationPrompt(baseParams);
-      expect(result).toContain("テーマ提案のガイドライン");
+      expect(result).toContain("論点提案のガイドライン");
     });
 
     it("出力形式にthemesを指定する", () => {
       const result = buildConfigGenerationPrompt(baseParams);
-      expect(result).toContain("themes: テーマの配列");
+      expect(result).toContain("themes: 論点の配列");
     });
 
     it("確定済み質問がある場合、質問一覧を含む", () => {
@@ -93,12 +93,12 @@ describe("buildConfigGenerationPrompt", () => {
       expect(result).toContain("2. 質問B");
     });
 
-    it("既存テーマがある場合、ブラッシュアップ指示を含む", () => {
+    it("既存の論点がある場合、ブラッシュアップ指示を含む", () => {
       const result = buildConfigGenerationPrompt({
         ...baseParams,
         existingThemes: ["既存テーマ1", "既存テーマ2"],
       });
-      expect(result).toContain("## 現在設定されているテーマ");
+      expect(result).toContain("## 現在設定されている論点");
       expect(result).toContain("- 既存テーマ1");
       expect(result).toContain("ブラッシュアップ");
     });
@@ -193,7 +193,7 @@ describe("buildConfigGenerationPrompt", () => {
         stage: "theme_confirmed" as "theme_proposal",
       });
       expect(result).toContain("市民インタビューの設計を支援する専門家です");
-      expect(result).not.toContain("テーマ提案のガイドライン");
+      expect(result).not.toContain("論点提案のガイドライン");
       expect(result).not.toContain("質問提案のガイドライン");
     });
   });

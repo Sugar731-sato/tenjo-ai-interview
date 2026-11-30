@@ -59,11 +59,10 @@ export function InterviewConsentModal({
 
         <div className="flex flex-col gap-6 mt-6">
           <ul className="flex flex-col gap-3 list-disc pl-5 text-sm font-bold text-gray-800 leading-[22px]">
-            <li>回答データは【要記入: 回答の使い道】に利用します。</li>
+            <li>回答データは地域の調査・研究に利用します。</li>
             <li>個人情報や機密情報の記載はお控えください。</li>
             <li>
-              インタビュー回答後に公開を許可するかを選択できます。公開を許可した場合、のちに【要記入:
-              公開する場所】に全文が掲載される場合があります。
+              インタビュー回答後に公開を許可するかを選択できます。公開を許可した場合、のちに全文が掲載される場合があります。【要確認:回答の公開機能の扱いが未決定】
             </li>
           </ul>
 

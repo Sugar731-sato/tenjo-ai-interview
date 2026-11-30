@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       className="bg-transparent pt-24 md:pt-12"
       title="プライバシーポリシー"
       enLabel="Privacy Policy"
-      description="【要記入: 運営者の名称】（以下「運営者」といいます）における個人情報の取り扱いについてご説明します。"
+      description="TENJO KANAZAWA（以下「運営者」といいます）における個人情報の取り扱いについてご説明します。"
     >
       <Container className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
               "本サービスの運営およびそれに伴うユーザーとのやりとり・情報提供",
               "本サービスの安全な運営に必要な不正対策",
               "本サービスの改善・新規開発",
-              "【要記入: 回答の使い道】",
+              "地域の調査・研究",
               "本サービスに係る情報提供",
               "上記の各利用目的に必要な各種調査・分析",
               "「3. 第三者への情報提供について」に定める場合における第三者への開示・提供",
@@ -66,8 +66,7 @@ export default function PrivacyPage() {
                 content: (
                   <>
                     <span className="font-semibold text-slate-800">公開：</span>
-                    ユーザーが回答時に公開に同意した場合に限り、【要記入:
-                    公開する場所】で公開されることがあります。本人が公開に同意しなかった回答内容は、第三者に公開または提供されることはありません。
+                    ユーザーが回答時に公開に同意した場合に限り、公開されることがあります。本人が公開に同意しなかった回答内容は、第三者に公開または提供されることはありません。【要確認:回答の公開機能の扱いが未決定】
                   </>
                 ),
               },
@@ -93,7 +92,7 @@ export default function PrivacyPage() {
           </LegalParagraph>
           <LegalList
             items={[
-              "本サービスを通じて運営者が取得した回答内容を、本人が公開に同意した範囲で公開する場合",
+              "本サービスを通じて運営者が取得した回答内容を、本人が公開に同意した範囲で公開する場合【要確認:回答の公開機能の扱いが未決定】",
               "AIによる対話の処理のため、回答内容をAIの事業者に送信する場合（「4. 安全管理措置」を参照）",
               "ユーザー本人の同意がある場合",
               "統計的なデータなど、個人を特定できない状態で提供する場合",
@@ -125,8 +124,7 @@ export default function PrivacyPage() {
         <section className="space-y-4">
           <LegalSectionTitle>6. 保管期間と廃棄</LegalSectionTitle>
           <LegalParagraph>
-            取得した個人情報および対話ログは、【要記入:
-            保存期間】保管した後、適切な方法で廃棄・削除します。なお、本人の同意に基づき公開された回答内容のうち、運営者が管理していない情報は、廃棄・削除を行うことができないため、継続して公開されることがあります。
+            取得した個人情報および対話ログは、調査が終わるまで保管した後、適切な方法で廃棄・削除します。なお、本人の同意に基づき公開された回答内容のうち、運営者が管理していない情報は、廃棄・削除を行うことができないため、継続して公開されることがあります。【要確認:回答の公開機能の扱いが未決定】
           </LegalParagraph>
         </section>
 
@@ -142,7 +140,7 @@ export default function PrivacyPage() {
           <LegalParagraph>
             個人情報の確認・修正・削除、または本サービスの回答公開の停止等のご相談は、下記までご連絡ください。
           </LegalParagraph>
-          <LegalParagraph>【要記入: 連絡先・削除の窓口】</LegalParagraph>
+          <LegalParagraph>tenjo@cll.or.jp</LegalParagraph>
         </section>
       </Container>
     </LegalPageLayout>

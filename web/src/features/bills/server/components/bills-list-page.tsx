@@ -4,7 +4,6 @@ import {
   AlignLeft,
   Check,
   Clock,
-  ExternalLink,
   type LucideIcon,
   MessageSquare,
   Search,
@@ -94,12 +93,12 @@ export async function BillsListPage({
           <Breadcrumb
             items={[
               { label: "トップ", href: routes.home() },
-              { label: "法案を検索する" },
+              { label: "テーマを探す" },
             ]}
           />
         </div>
 
-        <h1 className="mb-4 text-3xl font-bold">法案を検索する</h1>
+        <h1 className="mb-4 text-3xl font-bold">テーマを探す</h1>
 
         <form action={routes.billsList()} className="mb-5">
           <div className="flex h-12 items-center gap-2.5 rounded-full border border-mirai-border bg-white pr-4 pl-5">
@@ -110,9 +109,9 @@ export async function BillsListPage({
             <input
               type="search"
               name="q"
-              aria-label="法案を検索"
+              aria-label="テーマを検索"
               defaultValue={params.query}
-              placeholder="法案名やキーワードで探す"
+              placeholder="テーマ名やキーワードで探す"
               className="w-full bg-transparent text-sm outline-none"
             />
           </div>
@@ -216,7 +215,7 @@ export async function BillsListPage({
 
         <div className="mb-3 flex items-center gap-3">
           <p className="text-[13px] font-bold text-mirai-text-secondary">
-            {bills.length}件の法案
+            {bills.length}件のテーマ
           </p>
           <BillsSortSelect params={params} />
         </div>
@@ -229,7 +228,7 @@ export async function BillsListPage({
             />
             <div className="flex flex-col gap-1.5">
               <p className="text-base font-bold">
-                該当する法案が見つかりませんでした
+                該当するテーマが見つかりませんでした
               </p>
               <p className="text-[13px] text-mirai-text-muted">
                 キーワードを変えるか、絞り込み条件を解除してお試しください
@@ -247,18 +246,6 @@ export async function BillsListPage({
         )}
 
         {/* 掲載外の法案は本家の一覧に送る */}
-        <div className="mt-8 text-sm text-mirai-text-secondary">
-          <Link
-            href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/menu.htm"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:opacity-80"
-          >
-            国会に提出されているすべての法案は{" "}
-            <span className="underline">国会議案情報へ</span>
-            <ExternalLink className="h-3 w-3" aria-hidden />
-          </Link>
-        </div>
       </Container>
     </>
   );

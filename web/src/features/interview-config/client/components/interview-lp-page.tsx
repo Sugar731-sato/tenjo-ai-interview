@@ -38,12 +38,12 @@ const FEATURES: {
   {
     iconSrc: "/icons/interview-messages.svg",
     iconSize: { w: 33, h: 26 },
-    text: "寄せられた回答は【要記入: 回答の使い道】に活用します",
+    text: "寄せられた回答は地域の調査・研究に活用します",
   },
   {
     iconSrc: "/icons/interview-landmark.svg",
     iconSize: { w: 30, h: 29 },
-    text: "ご意見は【要記入: 回答を届ける先】に届けられる可能性があります",
+    text: "ご意見を届ける先：【要確認:回答の公開機能の扱いが未決定】",
   },
 ];
 
@@ -88,7 +88,7 @@ function _InterviewLPHero({
           </span>
         </div>
         <h1 className="text-2xl font-bold text-center leading-[1.5]">
-          法案についてのAIインタビュー
+          テーマについてのAIインタビュー
         </h1>
         <Link href={billLink as Route}>
           <div className="inline-flex items-center justify-center gap-2.5 px-4 py-2 bg-white rounded-xl hover:bg-gray-50 transition-opacity cursor-pointer">
@@ -149,7 +149,6 @@ function _InterviewOverviewSection({
       </h2>
       <div className="space-y-4 text-[15px] font-normal text-black leading-[1.87]">
         <p>
-          国会で検討されている
           <Link
             href={billLink as Route}
             className="text-primary underline underline-offset-2 hover:opacity-70 transition-opacity"
@@ -159,8 +158,7 @@ function _InterviewOverviewSection({
           について、AIがあなたの考えを深掘りするチャット型インタビューです
         </p>
         <p>
-          いただいたご意見は、【要記入: 回答の使い道】に活用し、【要記入:
-          公開する場所】に公開される可能性があります。
+          いただいたご意見は、地域の調査・研究に活用し、公開される可能性があります。【要確認:回答の公開機能の扱いが未決定】
         </p>
       </div>
       <div>
@@ -169,7 +167,7 @@ function _InterviewOverviewSection({
             variant="outline"
             className="w-full border border-black rounded-[100px] h-[48px] px-6 font-bold text-[15px] hover:opacity-90 transition-opacity flex items-center justify-center gap-4"
           >
-            <span>法案詳細はこちら</span>
+            <span>テーマの詳細はこちら</span>
             <ArrowRight className="size-4" />
           </Button>
         </Link>
@@ -213,7 +211,7 @@ function _InterviewThemesSection({
   return (
     <div className="w-full max-w-[560px] mx-auto bg-white rounded-2xl p-6 space-y-4">
       <h2 className="text-[22px] font-bold text-black leading-[1.64]">
-        質問テーマ
+        質問の論点
       </h2>
       <div className="flex flex-col gap-3">
         {themes.map((theme) => (
@@ -298,7 +296,7 @@ function _InterviewFooterActions({
       <Link href={billLink as Route}>
         <Button variant="outline" className="w-full">
           <Undo2 className="size-5" />
-          <span>法案詳細に戻る</span>
+          <span>テーマの詳細に戻る</span>
         </Button>
       </Link>
     </div>

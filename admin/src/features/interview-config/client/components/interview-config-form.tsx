@@ -1,11 +1,11 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  parsePromptOverridesByMode,
   type PromptOverridesByMode,
+  parsePromptOverridesByMode,
 } from "@mirai-gikai/shared/interview-prompts/sections";
 import type { InterviewMode } from "@mirai-gikai/shared/interview-prompts/types";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye } from "lucide-react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
@@ -124,7 +124,7 @@ export function InterviewConfigForm({
     if (aiGeneratedThemes && aiGeneratedThemes.length > 0) {
       form.setValue("themes", aiGeneratedThemes, { shouldDirty: true });
       onAiThemesApplied?.();
-      toast.success(`AIが${aiGeneratedThemes.length}件のテーマを設定しました`);
+      toast.success(`AIが${aiGeneratedThemes.length}件の論点を設定しました`);
     }
   }, [aiGeneratedThemes, form, onAiThemesApplied]);
 
@@ -265,7 +265,7 @@ export function InterviewConfigForm({
                       </SelectContent>
                     </Select>
                     <FormDescription>
-                      インタビュー機能の有効/無効を設定します。公開設定は法案ごとに1つのみ可能です。
+                      インタビュー機能の有効/無効を設定します。公開設定はテーマごとに1つのみ可能です。
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -385,10 +385,10 @@ export function InterviewConfigForm({
                 name="themes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>質問テーマ</FormLabel>
+                    <FormLabel>質問の論点</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="質問テーマを改行区切りで入力"
+                        placeholder="質問の論点を改行区切りで入力"
                         className="min-h-[100px] resize-y"
                         value={arrayToText(field.value)}
                         onChange={(e) => {
@@ -397,7 +397,7 @@ export function InterviewConfigForm({
                       />
                     </FormControl>
                     <FormDescription>
-                      質問テーマを1行ずつ入力してください
+                      質問の論点を1行ずつ入力してください
                     </FormDescription>
                     <FormMessage />
                   </FormItem>

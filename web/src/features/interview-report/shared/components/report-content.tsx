@@ -9,6 +9,7 @@ import type { Opinion } from "./opinions-list";
 import { OpinionsList } from "./opinions-list";
 import { ReportBreadcrumb } from "./report-breadcrumb";
 import { ReportMetaInfo } from "./report-meta-info";
+import { ReportProblemButton } from "./report-problem-button";
 
 interface ReportContentProps {
   reportId: string;
@@ -111,6 +112,8 @@ export function ReportContent({
         )}
         {/* 法案の記事に戻るボタン */}
         <BackToBillButton billId={billId} from={from} />
+        {/* 問題を報告する */}
+        <ReportProblemButton />
       </div>
 
       {/* パンくずリスト */}

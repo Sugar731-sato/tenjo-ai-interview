@@ -1,4 +1,3 @@
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
 import { AuthGate } from "@/components/layouts/auth-gate";
@@ -13,7 +12,6 @@ export default function MainGroupLayout({
 }>) {
   return (
     <>
-      <SpeedInsights />
       <RubyfulInitializer />
       <AuthGate />
 

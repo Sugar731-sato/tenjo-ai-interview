@@ -20,12 +20,12 @@ export async function generateMetadata({
 
   if (!bill) {
     return {
-      title: "議案が見つかりません",
+      title: "テーマが見つかりません",
     };
   }
 
   // bill_contentのsummaryがあればそれを使用、なければデフォルト値を使用
-  const description = bill.bill_content?.summary || "議案の詳細情報";
+  const description = bill.bill_content?.summary || "テーマの詳細情報";
   const shareImageUrl = resolveBillShareImageUrl(bill, env.webUrl);
 
   return {
