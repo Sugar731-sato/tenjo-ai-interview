@@ -112,7 +112,7 @@ export function ConfigGenerationChat({
           AIで設定を生成
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          法案内容に合わせて質問とテーマを提案します
+          テーマの内容に合わせて質問と論点を提案します
         </p>
         {/* ステージステッパー（クリックで切替可能） */}
         <div className="flex items-center gap-1 pt-2">
@@ -125,7 +125,7 @@ export function ConfigGenerationChat({
           />
           <ChevronRight className="h-4 w-4 text-gray-400 flex-shrink-0" />
           <StageStep
-            label="テーマ提案"
+            label="論点提案"
             step={2}
             active={isThemeStage}
             completed={stage === "theme_confirmed"}
@@ -179,14 +179,14 @@ export function ConfigGenerationChat({
       {!isLoading && proposedQuestions.length > 0 && isQuestionStage && (
         <div className="px-6 py-3 border-t space-y-2">
           <p className="text-sm text-gray-600">
-            提案された質問を確定してテーマ提案に進みますか？
+            提案された質問を確定して論点提案に進みますか？
           </p>
           <Button
             onClick={() => confirmQuestions(proposedQuestions)}
             className="w-full"
           >
             <Check className="mr-2 h-4 w-4" />
-            質問を確定してテーマ提案へ
+            質問を確定して論点提案へ
           </Button>
         </div>
       )}
@@ -200,7 +200,7 @@ export function ConfigGenerationChat({
           (existingThemes?.length ?? 0) > 0) && (
           <div className="px-6 py-3 border-t">
             <Button variant="outline" onClick={skipToThemes} className="w-full">
-              テーマ提案を実行
+              論点提案を実行
             </Button>
           </div>
         )}
@@ -211,14 +211,14 @@ export function ConfigGenerationChat({
         stage === "theme_proposal" && (
           <div className="px-6 py-3 border-t">
             <p className="text-sm text-gray-600 mb-2">
-              提案されたテーマを確定しますか？
+              提案された論点を確定しますか？
             </p>
             <Button
               onClick={() => confirmThemes(proposedThemes)}
               className="w-full"
             >
               <Check className="mr-2 h-4 w-4" />
-              テーマを確定してフォームに反映
+              論点を確定してフォームに反映
             </Button>
           </div>
         )}
@@ -226,8 +226,7 @@ export function ConfigGenerationChat({
       {stage === "theme_confirmed" && (
         <div className="px-6 py-3 border-t">
           <p className="text-sm text-green-700 bg-green-50 p-3 rounded">
-            質問とテーマをフォームに反映しました。
-            内容を確認・調整してください。
+            質問と論点をフォームに反映しました。 内容を確認・調整してください。
           </p>
         </div>
       )}
@@ -242,7 +241,7 @@ export function ConfigGenerationChat({
           onChange={(e) => setInput(e.target.value)}
           placeholder={
             isThemeStage
-              ? "テーマへの修正要望を入力..."
+              ? "論点への修正要望を入力..."
               : "質問への修正要望を入力..."
           }
           disabled={isLoading}
@@ -354,7 +353,7 @@ function AssistantMessage({
           <Card>
             <CardContent className="py-2">
               <p className="text-xs font-medium text-gray-500 mb-1">
-                提案テーマ:
+                提案された論点:
               </p>
               <ul className="text-sm space-y-1">
                 {themes.map((theme, i) => (

@@ -202,11 +202,11 @@ export function useConfigGenerationChat({
       }
       if (hasExistingThemes) {
         parts.push(
-          `\n\n**現在のテーマ（${existingThemes?.length}件）:**\n${existingThemes?.map((t) => `- ${t}`).join("\n")}`
+          `\n\n**現在の論点（${existingThemes?.length}件）:**\n${existingThemes?.map((t) => `- ${t}`).join("\n")}`
         );
       }
       parts.push(
-        "\n\nどのようにブラッシュアップしますか？修正の要望をテキストで入力するか、バッジをクリックしてテーマ側に切り替えられます。"
+        "\n\nどのようにブラッシュアップしますか？修正の要望をテキストで入力するか、バッジをクリックして論点側に切り替えられます。"
       );
       setMessages([
         {
@@ -224,7 +224,7 @@ export function useConfigGenerationChat({
         id: "greeting",
         role: "assistant",
         content:
-          "インタビュー設定アシスタントです。法案内容を分析して、デフォルトの質問セットを準備します。",
+          "インタビュー設定アシスタントです。テーマの内容を分析して、デフォルトの質問セットを準備します。",
       },
     ]);
     submit({
@@ -255,7 +255,7 @@ export function useConfigGenerationChat({
         id: `system-${Date.now()}`,
         role: "assistant",
         content:
-          "質問を確定しました。次に、この質問内容に沿ったテーマを提案します。",
+          "質問を確定しました。次に、この質問内容に沿った論点を提案します。",
       };
       setMessages((prev) => [...prev, systemMessage]);
 
@@ -327,7 +327,7 @@ export function useConfigGenerationChat({
     const skipMessage: ChatMessage = {
       id: `system-${Date.now()}`,
       role: "assistant",
-      content: "テーマ提案に移ります。",
+      content: "論点提案に移ります。",
     };
     setMessages((prev) => [...prev, skipMessage]);
 

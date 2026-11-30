@@ -27,12 +27,12 @@ export const defaultQuestionsGenerationSchema = z.object({
   topics: z
     .array(z.string())
     .describe(
-      "関心のあるテーマ（論点）の選択肢。法案固有の論点名を5件（例: 『AI利用』『罰則』『データ保護』のような論点）。立場・属性は絶対に入れない。"
+      "関心のある論点の選択肢。テーマ固有の論点名を5件（例: 『AI利用』『罰則』『データ保護』のような論点）。立場・属性は絶対に入れない。"
     ),
   stance: z
     .array(z.string())
     .describe(
-      "立場・関わり方の選択肢。法案の影響を受けそうな立場・属性を5件（例: 『仕事で〜』『〜の利用者』『〜の保護者』のような人の属性）。論点・テーマは絶対に入れない。汎用枠として『一般市民として関心がある』を必ず含めること。"
+      "立場・関わり方の選択肢。テーマの影響を受けそうな立場・属性を5件（例: 『仕事で〜』『〜の利用者』『〜の保護者』のような人の属性）。論点は絶対に入れない。汎用枠として『一般市民として関心がある』を必ず含めること。"
     ),
 });
 
@@ -45,7 +45,7 @@ export type DefaultQuestionsGeneration = z.infer<
  */
 export const themeProposalSchema = z.object({
   text: z.string().describe("AIの説明テキスト"),
-  themes: z.array(z.string()).describe("提案するテーマの配列"),
+  themes: z.array(z.string()).describe("提案する論点の配列"),
 });
 
 export type ThemeProposal = z.infer<typeof themeProposalSchema>;

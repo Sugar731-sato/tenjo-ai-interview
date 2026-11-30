@@ -211,7 +211,7 @@ function _InterviewThemesSection({
   return (
     <div className="w-full max-w-[560px] mx-auto bg-white rounded-2xl p-6 space-y-4">
       <h2 className="text-[22px] font-bold text-black leading-[1.64]">
-        質問テーマ
+        質問の論点
       </h2>
       <div className="flex flex-col gap-3">
         {themes.map((theme) => (
