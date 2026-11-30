@@ -46,7 +46,16 @@
 
 ## 手順7 で見つかった、あとで判断すること
 
-- [ ] 手順7bで扱う: 審議ステータス（「国会審議中」「法案成立」「法案提出前」、審議状況順の並べ替え）、提出日の表示、議案フォームの法案向けの欄（審議ステータス、提出院、法案の種類、衆議院URL、「AIチャットに追加」のスイッチの説明）、管理画面の一覧の「国会会期」「審議ステータス」「法案提出日」の列、Slug の入力例「221-kaku-1-mof-法案名」。
+- [x] 手順7bで扱う: 審議ステータス、提出日の表示、議案フォームの法案向けの欄、管理画面の一覧の列、Slug の入力例。手順7bで対応した。
 - [ ] seed のサンプルと、既存のインタビュー設定の「法案」（`docs/tenjo-copy-inventory.md` の「手順7では変わらないもの」）。
 - [ ] `web/src/features/bills/server/repositories/bill-repository.ts` のサーバーのログの文に「議案」（画面には出ない）。
 - [ ] `admin/src/features/interview-config/client/components/interview-config-form.tsx` の、使われていない import（`InterviewMode`）の Biome の警告は、手順7より前からある。
+
+## 手順7b で見つかった、あとで判断すること
+
+- [ ] 表示を外して使われなくなったコード（削除するかは、オーナーが判断する）:
+  - web: `bill-status-badge.tsx`（開発用の画面 `/dev/features/bills/bill-status-badge` だけが使う）、`shared/utils/bill-status.ts`、`shared/utils/bill-status-group.ts`（とそれぞれのテスト）、`shared/types` の `BILL_STATUS_ORDER` と `getBillStatusLabel`。
+  - admin: `shared/constants/bill-config.ts` の `BILL_STATUS_CONFIG`、`shared/types` の `getBillStatusLabel` と `BILL_STATUS_ORDER`。一覧の並べ替えは、URL に `status_order` を直接書けば今も効く。
+- [ ] 「法案の種類」のバッジ（`bill-proposal-type-badge.tsx`）は残っている。値が空なら何も出ない（ローカルの DB では、77件すべて空）。フォームの欄は隠したので、新しいテーマでは空のまま。
+- [ ] MCP の `update_bill` からは、今も審議ステータスを変えられ、「成立」にするとインタビューが自動で閉じる（MCP は「あとで判断」）。
+- [ ] DB に「成立」などの値が入っている既存のテーマは、そのまま残る（ローカルの DB では、introduced 64、enacted 4、in_originating_house 4、rejected 2）。画面には出ない。
