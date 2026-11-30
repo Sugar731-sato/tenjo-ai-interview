@@ -5,7 +5,6 @@ import type { BillWithContent } from "../../../shared/types";
 import { getArticleReviewState } from "../../../shared/utils/article-review-state";
 import { ReviewCompleteBadge } from "../bill-detail/review-status-banner";
 import { BillProposalTypeBadge } from "./bill-proposal-type-badge";
-import { BillStatusBadge } from "./bill-status-badge";
 
 interface CompactBillCardProps {
   bill: BillWithContent;
@@ -18,7 +17,6 @@ interface CompactBillCardProps {
  */
 export function CompactBillCard({ bill, className }: CompactBillCardProps) {
   const displayTitle = bill.bill_content?.title || bill.name;
-  const statusLabel = bill.status === "enacted" ? "成立" : "提出";
 
   return (
     <Card
@@ -38,12 +36,11 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
           </h3>
           <div className="flex items-center gap-3">
             <div className="flex gap-1.5">
-              <BillStatusBadge status={bill.status} className="w-fit" />
               <BillProposalTypeBadge proposalType={bill.proposal_type} />
             </div>
             {bill.submitted_date && (
               <span className="text-xs text-muted-foreground">
-                {formatDateWithDots(bill.submitted_date)} {statusLabel}
+                {formatDateWithDots(bill.submitted_date)}
               </span>
             )}
           </div>

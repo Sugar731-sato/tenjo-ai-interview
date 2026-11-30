@@ -9,7 +9,6 @@ import { getArticleReviewState } from "../../../shared/utils/article-review-stat
 import { ReviewCompleteBadge } from "../bill-detail/review-status-banner";
 import { BillPill } from "./bill-pill";
 import { BillProposalTypeBadge } from "./bill-proposal-type-badge";
-import { BillStatusBadge } from "./bill-status-badge";
 import { BillTag } from "./bill-tag";
 
 /**
@@ -54,12 +53,11 @@ export function BillSearchCard({ bill }: { bill: BillWithContent }) {
 
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex gap-1.5">
-                <BillStatusBadge status={bill.status} className="w-fit" />
                 <BillProposalTypeBadge proposalType={bill.proposal_type} />
               </div>
               {bill.submitted_date && (
                 <span className="text-xs font-medium text-mirai-text-muted">
-                  {formatDateWithDots(bill.submitted_date)} 提出
+                  {formatDateWithDots(bill.submitted_date)}
                 </span>
               )}
             </div>

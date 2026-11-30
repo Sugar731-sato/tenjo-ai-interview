@@ -137,19 +137,19 @@ describe("BillCard", () => {
     ).toBeInTheDocument();
   });
 
-  it("提出日を time 要素で出す", () => {
+  it("日付を time 要素で出す", () => {
     const { container } = render(
       <BillCard bill={createMockBill({ submitted_date: "2026-02-03" })} />
     );
 
-    expect(container.querySelector("time")).toHaveTextContent("2026.2.3 提出");
+    expect(container.querySelector("time")).toHaveTextContent(/^2026\.2\.3$/);
   });
 
   /*
     日付そのものの有無で見る。文字列で否定すると、同じカードにある
     ステータスバッジの「法案提出前」「法案成立」まで拾ってしまう。
   */
-  it("提出日が無ければ日付を出さない", () => {
+  it("日付が無ければ日付を出さない", () => {
     const { container } = render(
       <BillCard bill={createMockBill({ submitted_date: null })} />
     );

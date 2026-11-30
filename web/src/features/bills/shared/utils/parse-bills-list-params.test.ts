@@ -7,7 +7,6 @@ import {
 
 const defaults: BillsListParams = {
   query: "",
-  status: "all",
   tagId: null,
   sort: "new",
   interviewOnly: false,
@@ -22,14 +21,12 @@ describe("parseBillsListParams", () => {
     expect(
       parseBillsListParams({
         q: "ガソリン",
-        status: "enacted",
         tag: "zeikin",
         sort: "old",
         interview: "1",
       })
     ).toEqual({
       query: "ガソリン",
-      status: "enacted",
       tagId: "zeikin",
       sort: "old",
       interviewOnly: true,
@@ -37,19 +34,17 @@ describe("parseBillsListParams", () => {
   });
 
   // URL 直打ちでページを壊せないようにする。
-  it("不正なステータスと並び順は既定に倒す", () => {
+  it("不正な並び順は既定に倒す", () => {
     const parsed = parseBillsListParams({
-      status: "introduced",
       sort: "popular",
     });
-    expect(parsed.status).toBe("all");
     expect(parsed.sort).toBe("new");
   });
 
   it("配列で来たら先頭を採る", () => {
     expect(
-      parseBillsListParams({ q: ["a", "b"], status: ["enacted", "all"] })
-    ).toMatchObject({ query: "a", status: "enacted" });
+      parseBillsListParams({ q: ["a", "b"], sort: ["old", "new"] })
+    ).toMatchObject({ query: "a", sort: "old" });
   });
 
   it("前後の空白を落とす", () => {
@@ -75,15 +70,11 @@ describe("buildBillsListQuery", () => {
   });
 
   it("既定値はURLに出さない", () => {
-    expect(buildBillsListQuery(defaults, { status: "all", sort: "new" })).toBe(
-      ""
-    );
+    expect(buildBillsListQuery(defaults, { sort: "new" })).toBe("");
   });
 
   it("差し替えた値だけ載せる", () => {
-    expect(buildBillsListQuery(defaults, { status: "enacted" })).toBe(
-      "?status=enacted"
-    );
+    expect(buildBillsListQuery(defaults, { sort: "old" })).toBe("?sort=old");
   });
 
   it("他の絞り込みを保ったまま1つだけ差し替える", () => {
@@ -93,8 +84,8 @@ describe("buildBillsListQuery", () => {
       tagId: "zeikin",
     };
 
-    expect(buildBillsListQuery(current, { status: "rejected" })).toBe(
-      "?q=%E7%A8%8E&status=rejected&tag=zeikin"
+    expect(buildBillsListQuery(current, { sort: "old" })).toBe(
+      "?q=%E7%A8%8E&tag=zeikin&sort=old"
     );
   });
 
@@ -112,7 +103,6 @@ describe("buildBillsListQuery", () => {
   it("parse と往復して同じ状態に戻る", () => {
     const current: BillsListParams = {
       query: "ガソリン",
-      status: "enacted",
       tagId: "zeikin",
       sort: "old",
       interviewOnly: true,

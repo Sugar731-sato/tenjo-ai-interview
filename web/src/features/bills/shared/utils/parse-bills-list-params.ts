@@ -1,6 +1,5 @@
 import type { Route } from "next";
 import { routes } from "@/lib/routes";
-import { type BillStatusGroup, isBillStatusGroup } from "./bill-status-group";
 import {
   type BillSortKey,
   DEFAULT_BILL_SORT,
@@ -10,7 +9,6 @@ import {
 /** 一覧の絞り込み状態。すべて URL に載せる。 */
 export type BillsListParams = {
   query: string;
-  status: BillStatusGroup;
   /** タグ id。null は「すべて」。 */
   tagId: string | null;
   sort: BillSortKey;
@@ -21,7 +19,6 @@ export type BillsListParams = {
 /** ページ・コンポーネント間で共有する searchParams の形。 */
 export type BillsListSearchParams = {
   q?: string | string[];
-  status?: string | string[];
   tag?: string | string[];
   sort?: string | string[];
   interview?: string | string[];
@@ -34,7 +31,6 @@ function firstValue(value: string | string[] | undefined): string | undefined {
 /** 絞り込みなしの一覧。ここから1つだけ差し替えてリンクを作る。 */
 export const DEFAULT_BILLS_LIST_PARAMS: Readonly<BillsListParams> = {
   query: "",
-  status: "all",
   tagId: null,
   sort: DEFAULT_BILL_SORT,
   interviewOnly: false,
@@ -47,13 +43,11 @@ export const DEFAULT_BILLS_LIST_PARAMS: Readonly<BillsListParams> = {
 export function parseBillsListParams(
   searchParams: BillsListSearchParams
 ): BillsListParams {
-  const status = firstValue(searchParams.status);
   const sort = firstValue(searchParams.sort);
   const tag = firstValue(searchParams.tag)?.trim();
 
   return {
     query: firstValue(searchParams.q)?.trim() ?? "",
-    status: isBillStatusGroup(status) ? status : "all",
     tagId: tag || null,
     sort: isBillSortKey(sort) ? sort : DEFAULT_BILL_SORT,
     interviewOnly: firstValue(searchParams.interview) === "1",
@@ -72,7 +66,6 @@ export function buildBillsListQuery(
   const params = new URLSearchParams();
 
   if (next.query) params.set("q", next.query);
-  if (next.status !== "all") params.set("status", next.status);
   if (next.tagId) params.set("tag", next.tagId);
   if (next.sort !== DEFAULT_BILL_SORT) params.set("sort", next.sort);
   if (next.interviewOnly) params.set("interview", "1");

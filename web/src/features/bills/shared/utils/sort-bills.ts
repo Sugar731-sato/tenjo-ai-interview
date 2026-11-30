@@ -1,21 +1,12 @@
-import { BILL_STATUS_ORDER, type BillStatusEnum } from "../types";
-
-export const BILL_SORT_KEYS = [
-  "voices",
-  "new",
-  "updated",
-  "old",
-  "status",
-] as const;
+export const BILL_SORT_KEYS = ["voices", "new", "updated", "old"] as const;
 
 export type BillSortKey = (typeof BILL_SORT_KEYS)[number];
 
 export const BILL_SORT_LABELS: Record<BillSortKey, string> = {
   voices: "声が集まっている順",
-  new: "提出日が新しい順",
+  new: "新しい順",
   updated: "更新が新しい順",
-  old: "提出日が古い順",
-  status: "審議状況順",
+  old: "古い順",
 };
 
 export const DEFAULT_BILL_SORT: BillSortKey = "new";
@@ -31,7 +22,6 @@ export function isBillSortKey(value: unknown): value is BillSortKey {
 type SortableBill = {
   submitted_date: string | null;
   updated_at: string;
-  status: BillStatusEnum;
   publicReportCount?: number;
 };
 
@@ -63,10 +53,6 @@ export function sortBills<T extends SortableBill>(
     case "updated":
       return sorted.sort(
         (a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at)
-      );
-    case "status":
-      return sorted.sort(
-        (a, b) => BILL_STATUS_ORDER[a.status] - BILL_STATUS_ORDER[b.status]
       );
   }
 }

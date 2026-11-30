@@ -91,11 +91,11 @@ describe("BillSearchCard", () => {
     expect(container.querySelector('img[alt=""]')).not.toBeInTheDocument();
   });
 
-  it("提出日があるときだけ日付を出す", () => {
+  it("日付があるときだけ日付を出す", () => {
     const { rerender } = render(
       <BillSearchCard bill={createMockBill({ submitted_date: "2026-02-03" })} />
     );
-    expect(screen.getByText("2026.2.3 提出")).toBeInTheDocument();
+    expect(screen.getByText("2026.2.3")).toBeInTheDocument();
 
     rerender(
       <BillSearchCard bill={createMockBill({ submitted_date: null })} />
