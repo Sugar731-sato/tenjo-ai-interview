@@ -139,7 +139,7 @@ export function BillFormFields({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="221-kaku-1-mof-法案名"
+                placeholder="kanazawa-テーマ名"
               />
             </FormControl>
             <FormDescription>
