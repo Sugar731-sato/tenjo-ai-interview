@@ -3,9 +3,9 @@ import { BillsListPage } from "@/features/bills/server/components/bills-list-pag
 import type { BillsListSearchParams } from "@/features/bills/shared/utils/parse-bills-list-params";
 
 export const metadata: Metadata = {
-  title: "法案を検索する | TENJO AIインタビュー",
+  title: "テーマを探す | TENJO AIインタビュー",
   description:
-    "国会に提出された法案を、審議状況やカテゴリから探せます。気になる法案にはAIインタビューで意見を届けられます。",
+    "テーマを、カテゴリから探せます。気になるテーマには、AIインタビューで意見を届けられます。",
 };
 
 type Props = {
