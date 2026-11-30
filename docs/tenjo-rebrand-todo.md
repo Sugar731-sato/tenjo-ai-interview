@@ -31,6 +31,7 @@
   - DB の関数 `find_open_data_interview_reports` などと、その統合テスト `tests/supabase/db-function/find-open-data-interview-reports.test.ts`。
   - 公開に同意すると、`is_data_reuse_consented`（二次利用の同意）に、今も `true` が記録される（`use-interview-completion.ts`、`public-status-section.tsx`）。オープンデータの告知はもう出していないので、記録の意味が変わっている。読む側（オープンデータ API）は削除済み。
 - [ ] 有識者登録: web の登録の処理は削除した。admin の有識者一覧（`admin/src/features/experts`）と DB の `expert_registrations` は残っている。
-- [ ] Google アナリティクスの部品（`web/src/app/(main)/layout.tsx`）が残っている。プライバシーポリシーは「アクセス解析なし」。
+- [x] Google アナリティクスの部品は削除した（手順6）。
 - [ ] 「問題を報告する」ボタンは外した。連絡先が決まったら、TENJOの窓口で再追加する（`docs/tenjo-copy-inventory.md` の先頭を参照）。
 - [ ] 共有画像のバッジ（web のレポート、admin の議案）は、本家の緑のグラデーションのまま。
+- [ ] AIのモデルを Anthropic のものにそろえる（手順7の後に行う）。規約・情報開示の文言は「Anthropic社」にそろえ済み。今は OpenAI・Google・Anthropic を Vercel AI Gateway 経由で使っている。
