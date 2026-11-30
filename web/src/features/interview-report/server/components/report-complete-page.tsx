@@ -66,7 +66,7 @@ export async function ReportCompletePage({
 
           {/* 活用メッセージ */}
           <p className="text-sm text-gray-800">
-            いただいた声は【要記入: 回答の使い道】に最大限活用します
+            いただいた声は地域の調査・研究に最大限活用します
           </p>
         </div>
       </div>

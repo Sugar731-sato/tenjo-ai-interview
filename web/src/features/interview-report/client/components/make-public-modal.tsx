@@ -36,15 +36,13 @@ export function MakePublicModal({
 
         <div className="space-y-4 mt-6">
           <ConsentCheckListItem>
-            公開を許可した場合、今後【要記入:
-            公開する場所】にあなたのご意見の要約とインタビュー原文が匿名で掲載されることがあります。
+            公開を許可した場合、今後あなたのご意見の要約とインタビュー原文が匿名で掲載されることがあります。【要確認:回答の公開機能の扱いが未決定】
           </ConsentCheckListItem>
           <ConsentCheckListItem>
             さまざまな意見が公開されることで、より深い法案議論が実現できます。
           </ConsentCheckListItem>
           <p className="text-sm text-black">
-            非公開で提出した場合でも、ご意見は【要記入:
-            回答の使い道】に活用させていただきます。
+            非公開で提出した場合でも、ご意見は地域の調査・研究に活用させていただきます。
           </p>
         </div>
 

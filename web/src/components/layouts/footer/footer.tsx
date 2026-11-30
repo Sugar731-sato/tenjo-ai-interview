@@ -126,8 +126,6 @@ function FooterPolicies() {
 
 function FooterCopyright() {
   return (
-    <div className="text-center text-sm font-medium">
-      © 2026 【要記入: 運営者の名称】
-    </div>
+    <div className="text-center text-sm font-medium">© 2026 TENJO KANAZAWA</div>
   );
 }
