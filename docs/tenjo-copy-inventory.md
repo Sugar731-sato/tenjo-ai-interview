@@ -5,7 +5,7 @@
 分類 A の修正は終わった。オーナーが決めていない内容は、画面の文言の中に印を入れてある。決まったら、この表の場所を書き換える。規約とプライバシーポリシーは、法務の確認を受けるための「たたき台」。
 
 - 「【要記入: 項目名】」: 未定の内容。
-- 「【要確認:回答の公開機能の扱いが未決定】」: 回答の公開機能を使うかどうかが決まっていない（`docs/tenjo-project-notes.md` の決定事項を参照）。回答の公開に関わる説明文に付けた。
+- 「【要確認:回答の公開機能の扱いが未決定】」: 回答の公開機能を使うかどうかが決まっていない（`docs/tenjo-decisions.md` を参照）。回答の公開に関わる説明文に付けた。
 
 ### 決まって、文言に入れた内容（2026-11-30）
 
@@ -17,11 +17,11 @@
 | 保存期間 | 調査が終わるまで |
 | 問題報告の窓口 | 「問題を報告する」ボタンを、`mailto:tenjo@cll.or.jp` のリンクとして再追加した（レポートの画面2か所、法案ページの共有ボタンの下） |
 
-### 印の数（合計 21 か所: 要記入 10、要確認 11）
+### 印の数（合計 22 か所: 要記入 10、要確認 12）
 
 | 印 | 項目 | 数 |
 |---|---|---|
-| 【要確認】 | 回答の公開機能の扱いが未決定 | 11 |
+| 【要確認】 | 回答の公開機能の扱いが未決定 | 12 |
 | 【要記入】 | 公開日 | 2 |
 | 【要記入】 | 安全管理措置の内容 | 1 |
 | 【要記入】 | AIの事業者での取り扱い（保存の期間、学習への利用の有無など） | 1 |
@@ -52,9 +52,10 @@
 | `web/src/features/bills/client/components/bill-detail/bill-disclaimer.tsx:8` | 【要記入: 掲載しているテーマの情報の出典と、整理した人・団体】 |
 | `web/src/features/interview-config/client/components/interview-consent-modal.tsx:65` | 【要確認:回答の公開機能の扱いが未決定】 |
 | `web/src/features/interview-config/client/components/interview-lp-page.tsx:46` | 【要確認:回答の公開機能の扱いが未決定】 |
-| `web/src/features/interview-config/client/components/interview-lp-page.tsx:162` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-config/client/components/interview-lp-page.tsx:161` | 【要確認:回答の公開機能の扱いが未決定】 |
 | `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:61` | 【要記入: AIの事業者での学習への利用の有無】 |
 | `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:72` | 【要確認:回答の公開機能の扱いが未決定】 |
+| `web/src/features/interview-config/server/components/interview-disclosure-page.tsx:81` | 【要確認:回答の公開機能の扱いが未決定】 |
 | `web/src/features/interview-report/client/components/interview-public-consent-modal.tsx:48` | 【要確認:回答の公開機能の扱いが未決定】 |
 | `web/src/features/interview-report/client/components/make-public-modal.tsx:39` | 【要確認:回答の公開機能の扱いが未決定】 |
 
