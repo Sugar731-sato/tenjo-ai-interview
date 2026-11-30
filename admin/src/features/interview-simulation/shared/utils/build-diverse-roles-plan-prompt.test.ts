@@ -75,13 +75,13 @@ describe("buildDiverseRolesPlanPrompt", () => {
     expect(out).not.toContain("既にユーザーが手動指定した役割");
   });
 
-  it("テーマ未設定時は明示する", () => {
+  it("論点未設定時は明示する", () => {
     const out = buildDiverseRolesPlanPrompt({
       bill: { ...baseBill, knowledge_source: null },
       interviewConfig: { themes: [] },
       slotsToPlan: [{}, {}],
     });
-    expect(out).toContain("（テーマ未設定）");
+    expect(out).toContain("（論点未設定）");
     expect(out).toContain("（知識ソース未設定）");
   });
 

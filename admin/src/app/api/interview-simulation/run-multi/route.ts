@@ -66,7 +66,7 @@ async function buildPipelineParams(params: MultiSimulationRunRequest) {
       target_audience: q.target_audience ?? null,
     }));
 
-  const billTitle = billData.billTitle || billData.bill.name || "この法案";
+  const billTitle = billData.billTitle || billData.bill.name || "このテーマ";
 
   return {
     ok: true as const,

@@ -41,7 +41,7 @@ const simInterviewerOutputSchema = z
     topic_title: z
       .string()
       .nullable()
-      .describe("質問のテーマ短縮タイトル。なければ null"),
+      .describe("質問の論点の短縮タイトル。なければ null"),
     question_id: z
       .string()
       .nullable()

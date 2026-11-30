@@ -60,12 +60,12 @@ describe("buildPersonaFromBillPrompt", () => {
     expect(result).toContain("射場運用の民間事業者");
   });
 
-  it("テーマ未設定でも壊れない", () => {
+  it("論点未設定でも壊れない", () => {
     const result = buildPersonaFromBillPrompt({
       bill: { ...baseBill, knowledge_source: "" },
       interviewConfig: { themes: [] },
     });
-    expect(result).toContain("テーマ未設定");
+    expect(result).toContain("論点未設定");
     expect(result).toContain("知識ソース未設定");
   });
 
