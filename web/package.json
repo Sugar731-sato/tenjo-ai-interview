@@ -68,7 +68,6 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@next/third-parties": "15.5.29",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^7.0.0",

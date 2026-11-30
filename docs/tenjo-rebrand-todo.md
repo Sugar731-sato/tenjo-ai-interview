@@ -16,8 +16,7 @@
 
 ## 手順5b で見つかった、あとで判断すること
 
-- [ ] あとで判断すると決めたもの: オープンデータ API と /developers、MCP 全体、開発用の画面（/dev）、`topic-analysis-core` の分析を実行する部分。
-  - `/developers/interview-data-terms` の本文には、本家の URL（gikai.team-mir.ai）が書かれている。
+- [ ] あとで判断すると決めたもの: MCP 全体、開発用の画面（/dev）、`topic-analysis-core` の分析を実行する部分。
 - [ ] 画面を消したあとに残った、データを読む側のコード（DB は触らないため残した）:
   - web の `bill-repository.ts`: `findComingSoonBills`、`findPublishedSupplementaryResolutionsByBillId` など。
   - 法案の読み込みは、賛否（`mirai_stance`）や本文（`content`）も読み続けている。
@@ -25,3 +24,14 @@
   - キャッシュのタグ `DIET_SESSIONS`。
 - [ ] 難易度: 切り替えの画面はなくしたが、データの部分（`bill-difficulty` の型、`get-difficulty-level`、`middleware.ts` の処理）は残している。いつも「ふつう」の文章になる。
 - [ ] web の `package.json` で使われなくなった可能性がある依存: `remark-breaks`、`remark-parse`、`remark-rehype`、`unified`、`hast-util-to-jsx-runtime`（法案の本文の表示で使っていた）。
+
+## 手順6 で見つかった、あとで判断すること
+
+- [ ] オープンデータを削除したあとに残ったもの（DB は触らないため残した）:
+  - DB の関数 `find_open_data_interview_reports` などと、その統合テスト `tests/supabase/db-function/find-open-data-interview-reports.test.ts`。
+  - 公開に同意すると、`is_data_reuse_consented`（二次利用の同意）に、今も `true` が記録される（`use-interview-completion.ts`、`public-status-section.tsx`）。オープンデータの告知はもう出していないので、記録の意味が変わっている。読む側（オープンデータ API）は削除済み。
+- [ ] 有識者登録: web の登録の処理は削除した。admin の有識者一覧（`admin/src/features/experts`）と DB の `expert_registrations` は残っている。
+- [x] Google アナリティクスの部品は削除した（手順6）。
+- [ ] 「問題を報告する」ボタンは外した。連絡先が決まったら、TENJOの窓口で再追加する（`docs/tenjo-copy-inventory.md` の先頭を参照）。
+- [ ] 共有画像のバッジ（web のレポート、admin の議案）は、本家の緑のグラデーションのまま。
+- [ ] AIのモデルを Anthropic のものにそろえる（手順7の後に行う）。規約・情報開示の文言は「Anthropic社」にそろえ済み。今は OpenAI・Google・Anthropic を Vercel AI Gateway 経由で使っている。

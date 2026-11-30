@@ -19,7 +19,6 @@ minimumReleaseAgeExclude:
   # Scoped to next / @next/* at 15.5.29 only (name globs cannot be combined with a version).
   - next@15.5.29
   - "@next/env@15.5.29"
-  - "@next/third-parties@15.5.29"
   - "@next/swc-darwin-arm64@15.5.29"
   - "@next/swc-darwin-x64@15.5.29"
   - "@next/swc-linux-arm64-gnu@15.5.29"

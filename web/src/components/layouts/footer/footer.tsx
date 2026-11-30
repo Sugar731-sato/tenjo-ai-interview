@@ -127,7 +127,7 @@ function FooterPolicies() {
 function FooterCopyright() {
   return (
     <div className="text-center text-sm font-medium">
-      © 2025 Team Mirai All rights Reserved
+      © 2026 【要記入: 運営者の名称】
     </div>
   );
 }

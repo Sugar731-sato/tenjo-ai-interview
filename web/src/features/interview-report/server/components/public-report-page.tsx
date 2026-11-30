@@ -15,7 +15,6 @@ import { BackToBillButton } from "../../shared/components/back-to-bill-button";
 import { ChatLogSection } from "../../shared/components/chat-log-section";
 import { ReportIntervieweeCard } from "../../shared/components/report-interviewee-card";
 import { ReportMainOpinions } from "../../shared/components/report-main-opinions";
-import { ReportProblemButton } from "../../shared/components/report-problem-button";
 import { parseOpinions } from "../../shared/utils/format-utils";
 import { getPublicReportById } from "../loaders/get-public-report-by-id";
 
@@ -109,7 +108,6 @@ export async function PublicReportPage({
               shareMessage={data.summary}
             />
             <BackToBillButton billId={data.bill_id} from={from} />
-            <ReportProblemButton />
           </div>
         </div>
       </Container>
