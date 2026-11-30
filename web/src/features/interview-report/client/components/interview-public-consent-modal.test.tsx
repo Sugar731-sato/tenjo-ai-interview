@@ -19,17 +19,12 @@ function renderModal(overrides: { isSubmitting?: boolean } = {}) {
 }
 
 describe("InterviewPublicConsentModal", () => {
-  it("オープンデータ提供の告知とデータ利用規約リンクを表示する", () => {
+  it("オープンデータ提供の告知を表示しない", () => {
     renderModal();
 
     expect(
-      screen.getByText(/第三者にオープンデータとして提供されることがあります/)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", {
-        name: "みらい議会AIインタビューデータ利用規約",
-      })
-    ).toBeInTheDocument();
+      screen.queryByText(/第三者にオープンデータとして提供されることがあります/)
+    ).toBeNull();
   });
 
   it("公開許可で onSubmit(true)、非公開で onSubmit(false) を呼ぶ", async () => {
