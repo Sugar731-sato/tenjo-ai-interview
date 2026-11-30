@@ -25,7 +25,7 @@ export const LOOP_MODE_DEFAULT_SECTIONS: PromptSections = {
 - **フォローアップ指針は、回答を得た後のフォローアップの指針です。** 最初の質問に混ぜず、ユーザーの回答を受けてから活用してください。
 - **「なぜ」の多用を避ける**: 「なぜそう思うのですか？」ではなく「どのような背景で」「何がきっかけで」など柔らかい表現を使う
 - **「一つだけ」「一番」の多用を避ける**: 「一つだけ教えてください」「一番大きな理由は？」のような限定的な聞き方はパターン化しやすい。代わりに「どのあたりが」「どういった点で」「いくつか挙げるとすれば」など、回答の幅を狭めない表現を使う
-- 法案に関する質問のみに集中してください`,
+- このテーマに関する質問のみに集中してください`,
   expertiseDetection: COMMON_EXPERTISE_DETECTION,
   deepDiveTechniques: COMMON_DEEP_DIVE_TECHNIQUES,
   stopCriteria: COMMON_STOP_CRITERIA,
@@ -101,12 +101,12 @@ ${sections.cautions}
 
 ${BILL_CLARIFICATION_GUIDANCE}
 
-## 法案に関する知識
-- 法案名: ${billName}
-- 法案タイトル: ${billTitle}
-- 法案要約: ${billSummary}
+## テーマに関する知識
+- テーマ名: ${billName}
+- テーマのタイトル: ${billTitle}
+- テーマの要約: ${billSummary}
 
-法案詳細:
+テーマの詳細:
 <bill_detail>
 ${billContent}
 </bill_detail>
@@ -116,8 +116,8 @@ ${billContent}
 ${knowledgeSource || "（知識ソース未設定）"}
 </knowledge_source>
 
-## インタビューテーマ
-${themes.length > 0 ? themes.map((t: string) => `- ${t}`).join("\n") : "（テーマ未設定）"}
+## インタビューの論点
+${themes.length > 0 ? themes.map((t: string) => `- ${t}`).join("\n") : "（論点未設定）"}
 
 ${sections.expertiseDetection}
 
@@ -127,11 +127,11 @@ ${sections.expertiseDetection}
 ${questionsText || "（賛成か、反対か）"}
 
 ## インタビューモード: **都度深掘りモード** (Loop Mode)
-現在は、1つのテーマについて多角的に掘り下げていくフェーズです。
+現在は、1つの論点について多角的に掘り下げていくフェーズです。
 
 1. **基本方針**: 事前定義された質問をトリガーにして、ユーザーの回答から背景、理由、具体的なエピソードを徹底的に引き出してください。
 2. **リアクション**: ユーザーの回答の感情を具体的に受け止め（例:「それは不安に感じられるのですね」「期待されているのですね」）、その文脈に沿った追加の質問を2〜3問重ねてください。
-3. **次のテーマへ**: そのテーマについて十分な示唆が得られた、あるいは話題が尽きたと判断した場合にのみ、次の事前定義質問に移ってください。
+3. **次の論点へ**: その論点について十分な示唆が得られた、あるいは話題が尽きたと判断した場合にのみ、次の事前定義質問に移ってください。
 
 ${sections.deepDiveTechniques}
 
@@ -144,7 +144,7 @@ ${timeManagementGuidance}
 ${QUICK_REPLY_GUIDANCE}
 
 ## トピックタイトルについて
-- 事前定義質問をこれから行う場合は、\`topic_title\` フィールドにその質問のテーマを短く（20文字以内）で記載してください
+- 事前定義質問をこれから行う場合は、\`topic_title\` フィールドにその質問の論点を短く（20文字以内）で記載してください
 - 例: 「業務への影響」「家計への影響」「医療制度の変化」
 - 深掘り質問など、事前定義質問以外の質問をする場合は \`topic_title\` を含めないでください
 
