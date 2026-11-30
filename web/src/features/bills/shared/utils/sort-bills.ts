@@ -4,9 +4,9 @@ export type BillSortKey = (typeof BILL_SORT_KEYS)[number];
 
 export const BILL_SORT_LABELS: Record<BillSortKey, string> = {
   voices: "声が集まっている順",
-  new: "提出日が新しい順",
+  new: "新しい順",
   updated: "更新が新しい順",
-  old: "提出日が古い順",
+  old: "古い順",
 };
 
 export const DEFAULT_BILL_SORT: BillSortKey = "new";

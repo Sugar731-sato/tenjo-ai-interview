@@ -68,7 +68,7 @@ export async function BillDetailHeader({
           </div>
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             {bill.submitted_date && (
-              <time>{formatDateWithDots(bill.submitted_date)} 提出</time>
+              <time>{formatDateWithDots(bill.submitted_date)}</time>
             )}
           </div>
         </div>

@@ -17,7 +17,6 @@ interface CompactBillCardProps {
  */
 export function CompactBillCard({ bill, className }: CompactBillCardProps) {
   const displayTitle = bill.bill_content?.title || bill.name;
-  const statusLabel = bill.status === "enacted" ? "成立" : "提出";
 
   return (
     <Card
@@ -41,7 +40,7 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
             </div>
             {bill.submitted_date && (
               <span className="text-xs text-muted-foreground">
-                {formatDateWithDots(bill.submitted_date)} {statusLabel}
+                {formatDateWithDots(bill.submitted_date)}
               </span>
             )}
           </div>

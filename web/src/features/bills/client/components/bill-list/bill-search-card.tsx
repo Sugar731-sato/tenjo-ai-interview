@@ -57,7 +57,7 @@ export function BillSearchCard({ bill }: { bill: BillWithContent }) {
               </div>
               {bill.submitted_date && (
                 <span className="text-xs font-medium text-mirai-text-muted">
-                  {formatDateWithDots(bill.submitted_date)} 提出
+                  {formatDateWithDots(bill.submitted_date)}
                 </span>
               )}
             </div>
