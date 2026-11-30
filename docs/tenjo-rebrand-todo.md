@@ -43,3 +43,10 @@
   - 情報開示の「公開を希望する場合：…公開されます」は言い切りで、実際の動き（条件によっては公開されない）とずれている（【要確認】の印あり）。
   - 決定の状態は `docs/tenjo-decisions.md`（備考1）。
   - 決まったら、「【要確認:回答の公開機能の扱いが未決定】」の印（`docs/tenjo-copy-inventory.md` の先頭）を書き換える。
+
+## 手順7 で見つかった、あとで判断すること
+
+- [ ] 手順7bで扱う: 審議ステータス（「国会審議中」「法案成立」「法案提出前」、審議状況順の並べ替え）、提出日の表示、議案フォームの法案向けの欄（審議ステータス、提出院、法案の種類、衆議院URL、「AIチャットに追加」のスイッチの説明）、管理画面の一覧の「国会会期」「審議ステータス」「法案提出日」の列、Slug の入力例「221-kaku-1-mof-法案名」。
+- [ ] seed のサンプルと、既存のインタビュー設定の「法案」（`docs/tenjo-copy-inventory.md` の「手順7では変わらないもの」）。
+- [ ] `web/src/features/bills/server/repositories/bill-repository.ts` のサーバーのログの文に「議案」（画面には出ない）。
+- [ ] `admin/src/features/interview-config/client/components/interview-config-form.tsx` の、使われていない import（`InterviewMode`）の Biome の警告は、手順7より前からある。
