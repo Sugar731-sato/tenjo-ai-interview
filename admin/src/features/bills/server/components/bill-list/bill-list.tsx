@@ -17,32 +17,11 @@ import { BillActionsMenu } from "../../../client/components/bill-actions-menu/bi
 import { PreviewButton } from "../../../client/components/bill-list/preview-button";
 import { PublishStatusBadge } from "../../../client/components/bill-list/publish-status-badge";
 import { ViewButton } from "../../../client/components/bill-list/view-button";
-import { BILL_STATUS_CONFIG } from "../../../shared/constants/bill-config";
 import type {
   BillSortConfig,
-  BillStatus,
   BillWithDietSession,
 } from "../../../shared/types";
-import { getBillStatusLabel } from "../../../shared/types";
 import { getBills } from "../../loaders/get-bills";
-
-function StatusBadge({
-  status,
-  originatingHouse,
-}: {
-  status: BillStatus;
-  originatingHouse: BillWithDietSession["originating_house"];
-}) {
-  const config = BILL_STATUS_CONFIG[status];
-  const Icon = config.icon;
-
-  return (
-    <div className="inline-flex items-center gap-1.5 py-1 rounded-full text-sm font-bold">
-      <Icon className="h-4 w-4" />
-      <span>{getBillStatusLabel(status, originatingHouse)}</span>
-    </div>
-  );
-}
 
 export async function BillList({ sortConfig }: { sortConfig: BillSortConfig }) {
   const bills = await getBills(sortConfig);
@@ -64,7 +43,6 @@ export async function BillList({ sortConfig }: { sortConfig: BillSortConfig }) {
           <TableHeader>
             <TableRow>
               <TableHead>テーマ名</TableHead>
-              <TableHead>国会会期</TableHead>
               <SortableTableHead
                 field="publish_status_order"
                 currentField={sortConfig.field}
@@ -73,18 +51,11 @@ export async function BillList({ sortConfig }: { sortConfig: BillSortConfig }) {
                 公開ステータス
               </SortableTableHead>
               <SortableTableHead
-                field="status_order"
-                currentField={sortConfig.field}
-                currentOrder={sortConfig.order}
-              >
-                審議ステータス
-              </SortableTableHead>
-              <SortableTableHead
                 field="submitted_date"
                 currentField={sortConfig.field}
                 currentOrder={sortConfig.order}
               >
-                法案提出日
+                日付
               </SortableTableHead>
               <TableHead className="w-[50px]" />
             </TableRow>
@@ -111,9 +82,6 @@ function BillRow({ bill }: { bill: BillWithDietSession }) {
           {bill.name}
         </Link>
       </TableCell>
-      <TableCell className="text-gray-600">
-        {bill.diet_sessions?.name ?? "-"}
-      </TableCell>
       <TableCell>
         <div className="flex items-center gap-2">
           <PublishStatusBadge
@@ -128,12 +96,6 @@ function BillRow({ bill }: { bill: BillWithDietSession }) {
             <ViewButton billId={bill.id} />
           )}
         </div>
-      </TableCell>
-      <TableCell>
-        <StatusBadge
-          status={bill.status}
-          originatingHouse={bill.originating_house}
-        />
       </TableCell>
       <TableCell className="text-gray-600">
         {bill.submitted_date
