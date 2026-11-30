@@ -61,7 +61,6 @@ export function BillSearchOverlay({
       onOpenChange={setOpen}
     >
       <DialogTrigger className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-bold text-primary-accent hover:underline">
-        {" "}
         <Search className="h-4 w-4" aria-hidden />
         テーマを探す
         <ChevronRight className="h-4 w-4" aria-hidden />
